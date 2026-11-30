@@ -75,6 +75,13 @@ class ScanTarget {
 	 * @var string[]
 	 */
 	public $unreadable_dirs = array();
+	/**
+	 * Whether the file limit stopped the walk in the current scan. Set by the scanner before
+	 * end_target() is called; it is unknown which files were not seen.
+	 *
+	 * @var bool
+	 */
+	public $limited = false;
 
 	/**
 	 * Constructor.

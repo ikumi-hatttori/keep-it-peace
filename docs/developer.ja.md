@@ -153,6 +153,10 @@ class TodoCheck extends AbstractFileCheck {
 
 読み取れなかったディレクトリはスキャナーが報告し、そのスキャンではその対象の検出結果を自動で解決しません。`end_target()` では `$target->unreadable_dirs` にそのディレクトリが入っています（'.' は対象のルート）。配下のファイルは確認できていないので、削除されたと報告しないでください。読み取れないファイルは `$file->readable === false` の状態で `analyze_file()` に渡され、以前の検出結果は自動で保持されます。
 
+ファイル数の上限で走査が打ち切られた場合は `$target->limited` が `true` になります。どのファイルを確認できなかったか分からないので、`end_target()` でその対象の削除を報告したり、保存済みのデータを削除したりしないでください。対象ごとのカバレッジ（読めなかったディレクトリ、上限に達したか、スキャン ID）は `KeepItPeace\Scan\ScanCoverage::get( $scope )` で取得できます。
+
+ベースラインの承認（`FileIndexRepository::approve_scope()`、`BaselineActions::approve()`）は、スキャンの実行中や、最後に完了したスキャンで対象のすべてのファイルを確認できていない場合、何も変更せずに `WP_Error` を返します。理由は `BaselineActions::blocked_reason( $scope )` で、翻訳済みのメッセージとして取得できます（承認できる場合は空文字）。
+
 `FileInfo` の主なメンバー：`path`、`rel_path`、`basename`、`extension`、`size`、`mtime`、`perms`、`is_php()`、`hash()`、`contents( $max_bytes )`、`head( $length )`。ファイルの内容と sha256 はチェック間で共有されます。
 
 ### 2.4 スキャン対象を追加する（`ScanTargetProviderInterface`）

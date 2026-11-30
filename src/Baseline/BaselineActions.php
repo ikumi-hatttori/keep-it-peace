@@ -9,7 +9,7 @@ namespace KeepItPeace\Baseline;
 
 use KeepItPeace\Checks\Files\IntegrityCheck;
 use KeepItPeace\Plugin;
-use KeepItPeace\Scan\UnreadableDirs;
+use KeepItPeace\Scan\ScanCoverage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,15 +19,18 @@ defined( 'ABSPATH' ) || exit;
 final class BaselineActions {
 
 	/**
-	 * Directories the last scan could not read in a target. While there are any, the target cannot
-	 * be approved: the plugin cannot vouch for files it could not read, and approving would drop
-	 * their baseline rows.
+	 * Why a target cannot be approved now, as a translated message ('' = it can).
+	 *
+	 * Approval is refused while a scan is running, and unless the latest completed scan saw every
+	 * file of the target (no unreadable directories, file limit not reached): approving would
+	 * otherwise drop the baseline rows of files that were not checked.
 	 *
 	 * @param string $scope Target ID.
-	 * @return string[]
+	 * @return string
 	 */
-	public static function blocked_dirs( string $scope ): array {
-		return UnreadableDirs::get( $scope );
+	public static function blocked_reason( string $scope ): string {
+		$reason = ScanCoverage::approval_block( $scope );
+		return '' === $reason ? '' : ScanCoverage::message( $reason, ScanCoverage::get( $scope ) );
 	}
 
 	/**
@@ -36,14 +39,14 @@ final class BaselineActions {
 	 * @param Plugin $plugin  Plugin.
 	 * @param string $scope   Scope (target ID).
 	 * @param int    $user_id User.
-	 * @return int Files in the baseline, or -1 when approval is blocked (see blocked_dirs()).
+	 * @return int|\WP_Error Files in the baseline, or an error explaining why approval was refused.
 	 */
-	public static function approve( Plugin $plugin, string $scope, int $user_id ): int {
-		if ( self::blocked_dirs( $scope ) ) {
-			return -1;
-		}
+	public static function approve( Plugin $plugin, string $scope, int $user_id ) {
 		$files = $plugin->files();
 		$count = $files->approve_scope( $scope, $user_id );
+		if ( is_wp_error( $count ) ) {
+			return $count;
+		}
 
 		if ( has_action( 'keepitpeace_baseline_file_recorded' ) ) {
 			$root = $plugin->targets()->resolve_scope_root( $scope, $plugin->settings() );

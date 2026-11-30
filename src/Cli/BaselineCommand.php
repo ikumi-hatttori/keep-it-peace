@@ -61,8 +61,8 @@ class BaselineCommand {
 		$approved = 0;
 		foreach ( $scopes as $item ) {
 			$count = BaselineActions::approve( $plugin, $item, $user );
-			if ( $count < 0 ) {
-				\WP_CLI::warning( sprintf( '%s: not approved, the last scan could not read %s. Fix the permissions and scan again.', $item, implode( ', ', BaselineActions::blocked_dirs( $item ) ) ) );
+			if ( is_wp_error( $count ) ) {
+				\WP_CLI::warning( sprintf( '%s: not approved. %s', $item, $count->get_error_message() ) );
 				continue;
 			}
 			++$approved;

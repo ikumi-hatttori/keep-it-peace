@@ -137,15 +137,10 @@ class BaselinePanel {
 						?>
 					</td>
 					<td>
-						<?php $blocked = BaselineActions::blocked_dirs( $id ); ?>
-						<?php self::approve_button( $id, __( 'Approve current state', 'keep-it-peace' ), ! isset( $scopes[ $id ] ) || (bool) $blocked ); ?>
-						<?php if ( $blocked ) : ?>
-							<p class="description kip-ng">
-								<?php
-								/* translators: %s: directories. */
-								echo esc_html( sprintf( __( 'Cannot be approved: the last scan could not read %s. Fix the permissions and scan again.', 'keep-it-peace' ), implode( ', ', array_slice( $blocked, 0, 5 ) ) . ( count( $blocked ) > 5 ? ', …' : '' ) ) );
-								?>
-							</p>
+						<?php $blocked = BaselineActions::blocked_reason( $id ); ?>
+						<?php self::approve_button( $id, __( 'Approve current state', 'keep-it-peace' ), ! isset( $scopes[ $id ] ) || '' !== $blocked ); ?>
+						<?php if ( '' !== $blocked && isset( $scopes[ $id ] ) ) : ?>
+							<p class="description kip-ng"><?php echo esc_html( $blocked ); ?></p>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -167,8 +162,14 @@ class BaselinePanel {
 		}
 		$targets = $this->plugin->targets()->get_targets( $this->plugin->settings() );
 		$parts   = array();
+		$blocked = array();
 		foreach ( $pending as $id => $count ) {
-			$parts[] = ( isset( $targets[ $id ] ) ? $targets[ $id ]->label : $id ) . ' (' . number_format_i18n( $count ) . ')';
+			$label   = isset( $targets[ $id ] ) ? $targets[ $id ]->label : $id;
+			$parts[] = $label . ' (' . number_format_i18n( $count ) . ')';
+			$reason  = BaselineActions::blocked_reason( $id );
+			if ( '' !== $reason ) {
+				$blocked[ $label ] = $reason;
+			}
 		}
 		?>
 		<div class="notice notice-warning kip-baseline-notice">
@@ -182,9 +183,17 @@ class BaselinePanel {
 				<?php echo esc_html( implode( ', ', $parts ) ); ?>
 			</p>
 			<p><?php esc_html_e( 'If you changed these files yourself, approve them. If you do not recognize the changes, check them before approving.', 'keep-it-peace' ); ?></p>
+			<?php foreach ( $blocked as $label => $reason ) : ?>
+				<p class="kip-ng">
+					<?php
+					/* translators: 1: target name, 2: reason. */
+					echo esc_html( sprintf( __( '%1$s cannot be approved yet: %2$s', 'keep-it-peace' ), $label, $reason ) );
+					?>
+				</p>
+			<?php endforeach; ?>
 			<p class="kip-notice-actions">
 				<a class="button" href="<?php echo esc_url( self::findings_url() ); ?>"><?php esc_html_e( 'Review changes', 'keep-it-peace' ); ?></a>
-				<?php self::approve_button( '__pending__', __( 'Approve these changes', 'keep-it-peace' ), false, 'primary' ); ?>
+				<?php self::approve_button( '__pending__', __( 'Approve these changes', 'keep-it-peace' ), count( $blocked ) === count( $pending ), 'primary' ); ?>
 				<a href="<?php echo esc_url( self::section_url() ); ?>"><?php esc_html_e( 'What is the baseline?', 'keep-it-peace' ); ?></a>
 			</p>
 		</div>

@@ -153,6 +153,10 @@ A walk can be split across several requests, so `begin_target` and `end_target` 
 
 Directories that could not be read are reported by the scanner, and the target's findings are not auto-resolved in that scan. In `end_target()`, `$target->unreadable_dirs` lists them ('.' = the target root): files below them were not seen, so do not report them as deleted. Files that cannot be read are passed to `analyze_file()` with `$file->readable === false`; their earlier findings are kept automatically.
 
+When the file limit stops the walk, `$target->limited` is `true` and it is unknown which files were not seen: do not report deletions or remove stored data for that target in `end_target()`. Scan coverage per target (unreadable directories, file limit, scan ID) is available from `KeepItPeace\Scan\ScanCoverage::get( $scope )`.
+
+Baseline approval (`FileIndexRepository::approve_scope()` and `BaselineActions::approve()`) returns a `WP_Error` instead of changing anything while a scan is running, or unless the latest completed scan saw every file of the target. `BaselineActions::blocked_reason( $scope )` returns the reason as a translated message ('' when approval is possible).
+
 Main members of `FileInfo`: `path`, `rel_path`, `basename`, `extension`, `size`, `mtime`, `perms`, `is_php()`, `hash()`, `contents( $max_bytes )`, `head( $length )`. File contents and sha256 are shared between checks.
 
 ### 2.4 Adding scan targets (`ScanTargetProviderInterface`)

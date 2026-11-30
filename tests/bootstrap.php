@@ -65,6 +65,15 @@ function get_transient( $name ) {
 function set_transient( $name, $value, $expiration = 0 ) {
 	return true;
 }
+function current_time( $type, $gmt = 0 ) {
+	return gmdate( 'Y-m-d H:i:s' );
+}
+function wp_cache_delete( $key, $group = '' ) {
+	return true;
+}
+function has_action( $hook ) {
+	return false;
+}
 function is_wp_error( $thing ) {
 	return $thing instanceof WP_Error;
 }
@@ -79,12 +88,22 @@ function wp_safe_remote_post( $url, $args = array() ) {
 }
 if ( ! class_exists( 'WP_Error' ) ) {
 	class WP_Error { // phpcs:ignore
+		private $code;
 		private $message;
-		public function __construct( $code = '', $message = '' ) {
+		private $data;
+		public function __construct( $code = '', $message = '', $data = '' ) {
+			$this->code    = $code;
 			$this->message = $message;
+			$this->data    = $data;
+		}
+		public function get_error_code() {
+			return $this->code;
 		}
 		public function get_error_message() {
 			return $this->message;
+		}
+		public function get_error_data() {
+			return $this->data;
 		}
 	}
 }

@@ -249,7 +249,7 @@ class Admin {
 		// phpcs:enable
 		$messages = array(
 			'saved'            => array( 'success', __( 'Settings saved.', 'keep-it-peace' ) ),
-			'baseline_blocked' => array( 'error', __( 'The baseline was not approved because the last scan could not read some directories of the target. Fix the permissions, run a scan, then approve.', 'keep-it-peace' ) ),
+			'baseline_blocked' => array( 'error', __( 'The baseline was not approved.', 'keep-it-peace' ) ),
 			'consent_granted'  => array( 'success', __( 'External vulnerability databases will be used from the next scan.', 'keep-it-peace' ) ),
 			'consent_declined' => array( 'success', __( 'External databases will not be used. You can change this in Settings → External services.', 'keep-it-peace' ) ),
 			'saved_errors'     => array( 'warning', __( 'Settings saved, but some values were not accepted:', 'keep-it-peace' ) ),
@@ -401,21 +401,21 @@ class Admin {
 		$blocked = array();
 		foreach ( $scopes as $item ) {
 			$count = BaselineActions::approve( $this->plugin, $item, get_current_user_id() );
-			if ( $count < 0 ) {
-				$blocked[] = $item;
+			if ( is_wp_error( $count ) ) {
+				$blocked[] = $item . ' (' . $count->get_error_message() . ')';
 				continue;
 			}
 			$total += $count;
 		}
-		if ( $blocked && 0 === $total && count( $blocked ) === count( $scopes ) ) {
-			/* translators: %s: target IDs. */
-			$this->redirect( $back, 'baseline_blocked', sprintf( __( 'Not approved: %s.', 'keep-it-peace' ), implode( ', ', $blocked ) ) );
+		if ( $blocked && count( $blocked ) === count( $scopes ) ) {
+			/* translators: %s: target IDs with reasons. */
+			$this->redirect( $back, 'baseline_blocked', sprintf( __( 'Not approved: %s', 'keep-it-peace' ), implode( ' / ', $blocked ) ) );
 		}
 		/* translators: %d: number of files. */
 		$text = sprintf( _n( '%d file recorded.', '%d files recorded.', $total, 'keep-it-peace' ), $total );
 		if ( $blocked ) {
-			/* translators: %s: target IDs. */
-			$text .= ' ' . sprintf( __( 'Not approved because some directories could not be read: %s.', 'keep-it-peace' ), implode( ', ', $blocked ) );
+			/* translators: %s: target IDs with reasons. */
+			$text .= ' ' . sprintf( __( 'Not approved: %s', 'keep-it-peace' ), implode( ' / ', $blocked ) );
 		}
 		$this->redirect( $back, 'baseline', $text );
 	}

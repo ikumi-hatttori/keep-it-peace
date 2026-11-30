@@ -8,6 +8,7 @@
 namespace KeepItPeace\Baseline;
 
 use KeepItPeace\Scan\FileInfo;
+use KeepItPeace\Scan\ScanCoverage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,16 +56,47 @@ class FileIndexRepository {
 	/**
 	 * Marks the scope as having a baseline.
 	 *
-	 * @param string $scope   Scope.
-	 * @param int    $user_id User (0 = automatic).
+	 * @param string $scope    Scope.
+	 * @param int    $user_id  User (0 = automatic).
+	 * @param bool   $complete The baseline covers every file (false when the first scan hit the
+	 *                         file limit or could not read some directories).
 	 */
-	public function mark_scope_initialized( string $scope, int $user_id = 0 ): void {
+	public function mark_scope_initialized( string $scope, int $user_id = 0, bool $complete = true ): void {
 		$scopes           = get_option( self::SCOPES_OPTION, array() );
 		$scopes           = is_array( $scopes ) ? $scopes : array();
 		$scopes[ $scope ] = array(
 			'approved_at' => time(),
 			'approved_by' => $user_id,
+			'complete'    => $complete,
 		);
+		update_option( self::SCOPES_OPTION, $scopes, false );
+	}
+
+	/**
+	 * Whether the scope's baseline was built from a scan that saw every file.
+	 *
+	 * Until then, files that were never seen are added to the baseline silently (like on a first
+	 * scan) instead of being reported as new, so raising the file limit does not flood findings.
+	 *
+	 * @param string $scope Scope.
+	 * @return bool
+	 */
+	public function is_baseline_complete( string $scope ): bool {
+		$scopes = get_option( self::SCOPES_OPTION, array() );
+		return is_array( $scopes ) && isset( $scopes[ $scope ] ) && ( ! isset( $scopes[ $scope ]['complete'] ) || ! empty( $scopes[ $scope ]['complete'] ) );
+	}
+
+	/**
+	 * Records that a complete scan has covered the scope.
+	 *
+	 * @param string $scope Scope.
+	 */
+	public function mark_baseline_complete( string $scope ): void {
+		$scopes = get_option( self::SCOPES_OPTION, array() );
+		if ( ! is_array( $scopes ) || ! isset( $scopes[ $scope ] ) ) {
+			return;
+		}
+		$scopes[ $scope ]['complete'] = true;
 		update_option( self::SCOPES_OPTION, $scopes, false );
 	}
 
@@ -216,16 +248,25 @@ class FileIndexRepository {
 	}
 
 	/**
-	 * Approves the latest scanned state of a scope as the new baseline.
+	 * Approves the state recorded by the latest completed scan as the new baseline.
+	 *
+	 * Refuses (and changes nothing) unless that scan saw every file of the scope and no scan is
+	 * running: rows of files that were not seen would otherwise be deleted and their trusted
+	 * fingerprints lost. The check is done here so that every caller (admin, WP-CLI, add-ons) is safe.
 	 *
 	 * @param string $scope   Scope.
 	 * @param int    $user_id User.
-	 * @return int Files in the new baseline.
+	 * @return int|\WP_Error Files in the new baseline, or an error with the reason in its data.
 	 */
-	public function approve_scope( string $scope, int $user_id ): int {
+	public function approve_scope( string $scope, int $user_id ) {
 		global $wpdb;
-		$latest = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(last_seen_scan_id) FROM {$this->table()} WHERE scope = %s", $scope ) );
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$this->table()} WHERE scope = %s AND last_seen_scan_id < %d", $scope, $latest ) );
+		$reason = ScanCoverage::approval_block( $scope );
+		$record = ScanCoverage::get( $scope );
+		if ( '' !== $reason || null === $record ) {
+			return new \WP_Error( 'keepitpeace_baseline_blocked', ScanCoverage::message( '' !== $reason ? $reason : ScanCoverage::BLOCK_NOT_SCANNED, $record ), array( 'reason' => $reason ) );
+		}
+		// Rows not seen by the reference scan are files that no longer exist.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$this->table()} WHERE scope = %s AND last_seen_scan_id < %d", $scope, (int) $record['scan_id'] ) );
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$this->table()} SET baseline_hash = current_hash, baseline_size = current_size, baseline_mtime = current_mtime, baseline_perms = current_perms, approved_at = %s, approved_by = %d WHERE scope = %s",
@@ -234,7 +275,7 @@ class FileIndexRepository {
 				$scope
 			)
 		);
-		$this->mark_scope_initialized( $scope, $user_id );
+		$this->mark_scope_initialized( $scope, $user_id, true );
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->table()} WHERE scope = %s", $scope ) );
 	}
 

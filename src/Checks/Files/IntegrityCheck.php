@@ -81,7 +81,9 @@ class IntegrityCheck extends AbstractFileCheck {
 
 		$baseline = $context->files->record( $target->id, $file, $hash, $context->scan->id );
 
-		if ( ! $context->files->is_scope_initialized( $target->id ) ) {
+		// Initial baseline: on the first scan every file, and while the baseline is incomplete (an earlier
+		// scan hit the file limit or could not read directories) every file that was never seen before.
+		if ( null === $baseline['baseline_hash'] && ! $context->files->is_baseline_complete( $target->id ) ) {
 			$context->files->approve_file( $target->id, $file->rel_path );
 			self::fire_recorded( $file->path, $target->id, $file->rel_path, $hash );
 			return array();
@@ -139,15 +141,25 @@ class IntegrityCheck extends AbstractFileCheck {
 	 * @return Finding[]
 	 */
 	public function end_target( ScanTarget $target, ScanContext $context ): array {
-		$files = $context->files;
-		// Files below directories that could not be read were not seen: they are neither purged nor
-		// reported as deleted. Deletions elsewhere in the target are still reported.
+		$files    = $context->files;
+		$complete = ! $target->limited && ! $target->unreadable_dirs;
+
+		// When the file limit stopped the walk, it is unknown which files were not seen: skip purging
+		// and deletion reports for the whole target. Below unreadable directories, skip those paths only.
 		$skip = $target->unreadable_dirs;
-		$files->purge_unbaselined_missing( $target->id, $context->scan->id, $skip );
+		if ( ! $target->limited ) {
+			$files->purge_unbaselined_missing( $target->id, $context->scan->id, $skip );
+		}
 
 		if ( ! $files->is_scope_initialized( $target->id ) ) {
-			$files->mark_scope_initialized( $target->id );
+			$files->mark_scope_initialized( $target->id, 0, $complete );
 			return array();
+		}
+		if ( $target->limited ) {
+			return array();
+		}
+		if ( $complete && ! $files->is_baseline_complete( $target->id ) ) {
+			$files->mark_baseline_complete( $target->id );
 		}
 
 		$findings = array();

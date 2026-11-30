@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T01:22:26+00:00\n"
+"POT-Creation-Date: 2026-11-30T01:45:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: keep-it-peace\n"
@@ -134,7 +134,7 @@ msgid "Settings saved."
 msgstr ""
 
 #: src/Admin/Admin.php:252
-msgid "The baseline was not approved because the last scan could not read some directories of the target. Fix the permissions, run a scan, then approve."
+msgid "The baseline was not approved."
 msgstr ""
 
 #: src/Admin/Admin.php:253
@@ -181,10 +181,11 @@ msgstr ""
 msgid "You do not have permission to do this."
 msgstr ""
 
-#. translators: %s: target IDs.
+#. translators: %s: target IDs with reasons.
 #: src/Admin/Admin.php:412
+#: src/Admin/Admin.php:418
 #, php-format
-msgid "Not approved: %s."
+msgid "Not approved: %s"
 msgstr ""
 
 #. translators: %d: number of files.
@@ -194,12 +195,6 @@ msgid "%d file recorded."
 msgid_plural "%d files recorded."
 msgstr[0] ""
 msgstr[1] ""
-
-#. translators: %s: target IDs.
-#: src/Admin/Admin.php:418
-#, php-format
-msgid "Not approved because some directories could not be read: %s."
-msgstr ""
 
 #: src/Admin/BaselinePanel.php:84
 msgid "The baseline is the list of fingerprints (sha256 hashes) of every file in your scan targets, recorded as the trusted state. Each scan compares the current files with it and reports added, changed and deleted files as \"File integrity\" findings. The first scan of a target records the baseline automatically."
@@ -268,41 +263,41 @@ msgstr ""
 msgid "Approve current state"
 msgstr ""
 
-#. translators: %s: directories.
-#: src/Admin/BaselinePanel.php:146
-#, php-format
-msgid "Cannot be approved: the last scan could not read %s. Fix the permissions and scan again."
-msgstr ""
-
-#: src/Admin/BaselinePanel.php:155
+#: src/Admin/BaselinePanel.php:150
 msgid "Approve all targets"
 msgstr ""
 
 #. translators: %s: number of files.
-#: src/Admin/BaselinePanel.php:179
+#: src/Admin/BaselinePanel.php:180
 #, php-format
 msgid "%s file differs from the approved baseline."
 msgid_plural "%s files differ from the approved baseline."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/BaselinePanel.php:184
+#: src/Admin/BaselinePanel.php:185
 msgid "If you changed these files yourself, approve them. If you do not recognize the changes, check them before approving."
 msgstr ""
 
-#: src/Admin/BaselinePanel.php:186
+#. translators: 1: target name, 2: reason.
+#: src/Admin/BaselinePanel.php:190
+#, php-format
+msgid "%1$s cannot be approved yet: %2$s"
+msgstr ""
+
+#: src/Admin/BaselinePanel.php:195
 msgid "Review changes"
 msgstr ""
 
-#: src/Admin/BaselinePanel.php:187
+#: src/Admin/BaselinePanel.php:196
 msgid "Approve these changes"
 msgstr ""
 
-#: src/Admin/BaselinePanel.php:188
+#: src/Admin/BaselinePanel.php:197
 msgid "What is the baseline?"
 msgstr ""
 
-#: src/Admin/BaselinePanel.php:204
+#: src/Admin/BaselinePanel.php:213
 msgid "Approve the current files as the trusted baseline?"
 msgstr ""
 
@@ -1664,39 +1659,39 @@ msgstr ""
 msgid "Check the file permissions."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:98
+#: src/Checks/Files/IntegrityCheck.php:100
 msgid "New file"
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:99
+#: src/Checks/Files/IntegrityCheck.php:101
 msgid "This file was added after the baseline was approved."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:100
+#: src/Checks/Files/IntegrityCheck.php:102
 msgid "If you deployed this file, approve the current state as the baseline. Otherwise inspect it and remove it if it is not yours."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:118
+#: src/Checks/Files/IntegrityCheck.php:120
 msgid "File changed"
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:119
+#: src/Checks/Files/IntegrityCheck.php:121
 msgid "The contents of this file differ from the approved baseline."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:120
+#: src/Checks/Files/IntegrityCheck.php:122
 msgid "If the change was a planned deployment, approve the current state as the baseline. Otherwise compare the file with your source and restore it."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:164
+#: src/Checks/Files/IntegrityCheck.php:176
 msgid "File deleted"
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:165
+#: src/Checks/Files/IntegrityCheck.php:177
 msgid "This file is in the baseline but no longer exists."
 msgstr ""
 
-#: src/Checks/Files/IntegrityCheck.php:166
+#: src/Checks/Files/IntegrityCheck.php:178
 msgid "If you removed it on purpose, approve the current state as the baseline."
 msgstr ""
 
@@ -2566,39 +2561,57 @@ msgstr ""
 msgid "This folder is part of WordPress (wp-admin, wp-includes or wp-content such as uploads), which cannot be registered here. Select themes and custom plugins above; uploads are checked automatically."
 msgstr ""
 
-#: src/Scan/Scanner.php:391
+#: src/Scan/ScanCoverage.php:141
+msgid "A scan is running. Wait until it has finished, then approve."
+msgstr ""
+
+#: src/Scan/ScanCoverage.php:144
+msgid "The latest completed scan did not check the files of this target. Run a full scan with the file integrity check enabled, then approve."
+msgstr ""
+
+#: src/Scan/ScanCoverage.php:146
+msgid "The file limit was reached, so not all files could be checked. Add exclude patterns or raise the file limit in Settings → Checks, scan again, then approve."
+msgstr ""
+
+#. translators: %s: directories.
+#: src/Scan/ScanCoverage.php:150
+#, php-format
+msgid "The last scan could not read %s. Fix the permissions, scan again, then approve."
+msgstr ""
+
+#: src/Scan/Scanner.php:390
 msgid "File limit reached"
 msgstr ""
 
 #. translators: %d: number of files.
-#: src/Scan/Scanner.php:393
+#: src/Scan/Scanner.php:392
 #, php-format
 msgid "Scanning stopped after %d files. Files after that were not checked."
 msgstr ""
 
-#: src/Scan/Scanner.php:394
+#: src/Scan/Scanner.php:393
 msgid "Add exclude patterns for generated or vendor directories, or raise the file limit in the settings."
 msgstr ""
 
-#: src/Scan/Scanner.php:580
+#: src/Scan/Scanner.php:589
 msgid "A check could not finish"
 msgstr ""
 
 #. translators: 1: check ID, 2: error message.
-#: src/Scan/Scanner.php:582
+#: src/Scan/Scanner.php:591
 #, php-format
 msgid "The check %1$s stopped with an error: %2$s"
 msgstr ""
 
-#: src/Scan/Scanner.php:583
+#: src/Scan/Scanner.php:592
 msgid "Run the scan again. If the error persists, disable the check and report the problem."
 msgstr ""
 
-#: src/Scan/Scanner.php:606
+#: src/Scan/Scanner.php:615
 msgid "Directory could not be read"
 msgstr ""
 
-#: src/Scan/Scanner.php:608
+#: src/Scan/Scanner.php:617
 msgid "Check the path, permissions and the open_basedir setting. Files in this directory were not checked."
 msgstr ""
 

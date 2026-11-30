@@ -339,7 +339,7 @@ class Scanner {
 				if ( PathGuard::OK !== $status ) {
 					$this->store( $context->scan, array( $this->unreadable_finding( $target, '', $status ) ) );
 					$state['keep_scopes'][] = $target->id;
-					UnreadableDirs::set( $target->id, array( '.' ) );
+					ScanCoverage::record( $target->id, $context->scan->id, array( '.' ), false );
 					++$cursor['target'];
 					continue;
 				}
@@ -373,9 +373,8 @@ class Scanner {
 			if ( ! $result['done'] ) {
 				break;
 			}
-			self::apply_unreadable( $target, $result['unreadable'], $state );
+			self::apply_coverage( $target, $result['unreadable'], (bool) $result['limited'], $state, $context->scan->id, isset( $active['files.integrity'] ) );
 			if ( $result['limited'] ) {
-				$state['keep_scopes'][] = $target->id;
 				$this->store(
 					$context->scan,
 					array(
@@ -418,19 +417,29 @@ class Scanner {
 	}
 
 	/**
-	 * Applies the unreadable directories of a finished walk. Files below them were not seen, so the
-	 * target is treated like an unreadable root: its findings are not auto-resolved, end_target()
-	 * checks skip those paths, and the baseline cannot be approved until they can be read.
+	 * Applies the coverage of a finished walk, before end_target() runs.
 	 *
-	 * @param ScanTarget $target     Target.
-	 * @param string[]   $unreadable Unreadable directories ('.' = root).
-	 * @param array      $state      Scan state (by reference).
+	 * When directories could not be read or the file limit stopped the walk, some files were not
+	 * seen: the target's findings are not auto-resolved, end_target() checks skip what was not seen,
+	 * and the baseline cannot be approved (see ScanCoverage).
+	 *
+	 * @param ScanTarget $target           Target.
+	 * @param string[]   $unreadable       Unreadable directories ('.' = root).
+	 * @param bool       $limited          The file limit stopped the walk.
+	 * @param array      $state            Scan state (by reference).
+	 * @param int        $scan_id          Scan ID.
+	 * @param bool       $baseline_updated The integrity check ran for the target (its baseline rows were updated).
 	 */
-	public static function apply_unreadable( ScanTarget $target, array $unreadable, array &$state ): void {
+	public static function apply_coverage( ScanTarget $target, array $unreadable, bool $limited, array &$state, int $scan_id, bool $baseline_updated ): void {
 		$target->unreadable_dirs = $unreadable;
-		UnreadableDirs::set( $target->id, $unreadable );
-		if ( $unreadable ) {
+		$target->limited         = $limited;
+		if ( $unreadable || $limited ) {
 			$state['keep_scopes'][] = $target->id;
+		}
+		// Without the integrity check the baseline rows were not touched, so this scan must not become
+		// the reference for approval (the old record then no longer matches the latest scan).
+		if ( $baseline_updated ) {
+			ScanCoverage::record( $target->id, $scan_id, $unreadable, $limited );
 		}
 	}
 
