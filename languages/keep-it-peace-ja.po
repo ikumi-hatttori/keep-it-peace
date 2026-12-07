@@ -92,7 +92,7 @@ msgstr "定期スキャンが実行されていない可能性があります。
 
 #: src/Admin/Admin.php:230
 msgid "No scan has completed for longer than expected. WP-Cron only runs when the site receives visits; set up a server cron job (see Settings → Tools) to run scans reliably."
-msgstr "想定より長い期間、スキャンが完了していません。WP-Cron はサイトへのアクセスがあったときにしか実行されません。確実にスキャンを実行するには、サーバーの cron を設定してください（設定 → ツール を参照）。"
+msgstr "想定より長い期間、スキャンが完了していません。WP-Cron はサイトへのアクセスがあったときにしか実行されません。確実にスキャンを実行するには、サーバーの cron を設定してください (設定 → ツール を参照)。"
 
 #: src/Admin/Admin.php:251
 msgid "Settings saved."
@@ -244,7 +244,7 @@ msgstr "アップデートあり：%s"
 #, php-format
 msgid "%d known vulnerability (NVD)"
 msgid_plural "%d known vulnerabilities (NVD)"
-msgstr[0] "既知の脆弱性 %d 件（NVD）"
+msgstr[0] "既知の脆弱性 %d 件 (NVD)"
 
 #: src/Admin/DashboardPage.php:213
 msgid "Most severe open issues"
@@ -400,7 +400,7 @@ msgstr "ステータスを変更"
 
 #: src/Admin/FindingsPage.php:204
 msgid "Note (e.g. why it is ignored)"
-msgstr "メモ（例：無視する理由）"
+msgstr "メモ (例：無視する理由)"
 
 #: src/Admin/FindingsPage.php:207
 msgid "Ignored findings about a file become active again when the file changes."
@@ -412,7 +412,7 @@ msgstr "更新"
 
 #: src/Admin/FindingsPage.php:228
 msgid "The code could not be shown (the file was moved, deleted or is not readable)."
-msgstr "コードを表示できませんでした（ファイルが移動・削除されたか、読み取れません）。"
+msgstr "コードを表示できませんでした (ファイルが移動・削除されたか、読み取れません)。"
 
 #: src/Admin/FindingsPage.php:233
 msgid "Code"
@@ -436,7 +436,7 @@ msgstr "再検出"
 
 #: src/Admin/FindingsPage.php:313
 msgid "Ignore cleared (file changed)"
-msgstr "無視を解除（ファイルが変更されたため）"
+msgstr "無視を解除 (ファイルが変更されたため)"
 
 #: src/Admin/FindingsPage.php:314
 msgid "Status changed"
@@ -553,11 +553,11 @@ msgstr "スキャンするテーマ"
 #: src/Admin/SettingsPage.php:193
 #: src/Admin/SettingsPage.php:277
 msgid "(active)"
-msgstr "（有効）"
+msgstr "(有効)"
 
 #: src/Admin/SettingsPage.php:195
 msgid "(parent of the active theme)"
-msgstr "（有効なテーマの親テーマ）"
+msgstr "(有効なテーマの親テーマ)"
 
 #: src/Admin/SettingsPage.php:201
 msgid "When nothing is selected, the active theme and its parent are scanned."
@@ -575,7 +575,7 @@ msgstr "WordPress 外のディレクトリ"
 
 #: src/Admin/SettingsPage.php:213
 msgid "Other programs on this server, such as a landing page, a form mailer or a legacy application. Enter the absolute server path. The directory must be readable by PHP and inside open_basedir. WordPress itself, themes and plugins cannot be registered here; select themes and plugins above."
-msgstr "ランディングページ、メールフォーム、古いアプリケーションなど、このサーバー上にあるほかのプログラムです。サーバー上の絶対パスを入力してください。ディレクトリは PHP から読み取れ、open_basedir の範囲内にある必要があります。WordPress 本体・テーマ・プラグインはここでは登録できません（テーマとプラグインは上で選択してください）。"
+msgstr "ランディングページ、メールフォーム、古いアプリケーションなど、このサーバー上にあるほかのプログラムです。サーバー上の絶対パスを入力してください。ディレクトリは PHP から読み取れ、open_basedir の範囲内にある必要があります。WordPress 本体・テーマ・プラグインはここでは登録できません (テーマとプラグインは上で選択してください)。"
 
 #: src/Admin/SettingsPage.php:230
 msgid "Additional URLs for external checks"
@@ -585,7 +585,7 @@ msgstr "外部チェックの追加 URL"
 #: src/Admin/SettingsPage.php:236
 #, php-format
 msgid "One URL per line. %s is always checked. Only URLs on your own domain (including subdomains) are accepted."
-msgstr "1 行に 1 つの URL を入力してください。%s は常にチェックされます。自分のドメイン（サブドメインを含む）の URL のみ受け付けます。"
+msgstr "1 行に 1 つの URL を入力してください。%s は常にチェックされます。自分のドメイン (サブドメインを含む) の URL のみ受け付けます。"
 
 #: src/Admin/SettingsPage.php:368
 msgid "Add a directory"
@@ -601,7 +601,7 @@ msgstr "ラベル"
 
 #: src/Admin/SettingsPage.php:380
 msgid "Public URL (optional)"
-msgstr "公開 URL（任意）"
+msgstr "公開 URL (任意)"
 
 #: src/Admin/SettingsPage.php:385
 msgid "Checks and exclusions"
@@ -609,7 +609,7 @@ msgstr "チェックと除外"
 
 #: src/Admin/SettingsPage.php:398
 msgid "Additional exclude patterns (one per line)"
-msgstr "追加の除外パターン（1 行に 1 つ）"
+msgstr "追加の除外パターン (1 行に 1 つ)"
 
 #: src/Admin/SettingsPage.php:403
 msgid "Remove this directory"
@@ -625,7 +625,7 @@ msgstr "除外パターン"
 
 #: src/Admin/SettingsPage.php:435
 msgid "One pattern per line. Without \"/\" a pattern matches any file or folder name (e.g. node_modules, *.min.js). With \"/\" it matches the path from the target root (e.g. assets/vendor/*)."
-msgstr "1 行に 1 つのパターンを入力してください。「/」を含まないパターンは、任意のファイル名またはフォルダ名に一致します（例：node_modules、*.min.js）。「/」を含むパターンは、対象のルートからのパスに一致します（例：assets/vendor/*）。"
+msgstr "1 行に 1 つのパターンを入力してください。「/」を含まないパターンは、任意のファイル名またはフォルダ名に一致します (例：node_modules、*.min.js)。「/」を含むパターンは、対象のルートからのパスに一致します (例：assets/vendor/*)。"
 
 #: src/Admin/SettingsPage.php:439
 msgid "Maximum file size for code analysis"
@@ -667,7 +667,7 @@ msgstr "テストを送信する前に設定を保存してください。"
 #: src/Admin/SettingsPage.php:502
 #, php-format
 msgid "Send test (%s)"
-msgstr "テストを送信（%s）"
+msgstr "テストを送信 (%s)"
 
 #: src/Admin/SettingsPage.php:516
 msgid "Support periods of PHP, MySQL and MariaDB. Sends: product name only."
@@ -675,11 +675,11 @@ msgstr "PHP、MySQL、MariaDB のサポート期間。送信内容：製品名�
 
 #: src/Admin/SettingsPage.php:517
 msgid "Latest PHP patch release. Sends: PHP release series (e.g. 8.2)."
-msgstr "PHP の最新パッチリリース。送信内容：PHP のリリース系列（例：8.2）。"
+msgstr "PHP の最新パッチリリース。送信内容：PHP のリリース系列 (例：8.2)。"
 
 #: src/Admin/SettingsPage.php:518
 msgid "Known vulnerabilities of your PHP version. Sends: PHP version (e.g. 8.2.10)."
-msgstr "お使いの PHP バージョンの既知の脆弱性。送信内容：PHP のバージョン（例：8.2.10）。"
+msgstr "お使いの PHP バージョンの既知の脆弱性。送信内容：PHP のバージョン (例：8.2.10)。"
 
 #: src/Admin/SettingsPage.php:519
 msgid "Known vulnerabilities of Composer and npm packages. Sends: package names and versions."
@@ -709,7 +709,7 @@ msgstr "未実行"
 #: src/Admin/BaselinePanel.php:112
 #, php-format
 msgid "Approval uses the file state recorded by the last scan (%s). If you deployed after that, run a scan first."
-msgstr "承認には前回のスキャン（%s）で記録されたファイルの状態が使われます。その後にデプロイした場合は、先にスキャンを実行してください。"
+msgstr "承認には前回のスキャン (%s) で記録されたファイルの状態が使われます。その後にデプロイした場合は、先にスキャンを実行してください。"
 
 #: src/Admin/BaselinePanel.php:116
 msgid "Target"
@@ -730,7 +730,7 @@ msgstr "初回スキャン"
 
 #: src/Admin/BaselinePanel.php:135
 msgid "Not yet (recorded on the next scan)"
-msgstr "未記録（次回のスキャンで記録）"
+msgstr "未記録 (次回のスキャンで記録)"
 
 #: src/Admin/BaselinePanel.php:141
 msgid "Approve current state"
@@ -746,7 +746,7 @@ msgstr "エクスポート"
 
 #: src/Admin/SettingsPage.php:559
 msgid "Download the results of the last completed scan as JSON (the format is documented for add-ons and external tools). The file contains file paths and URLs of this site; store it safely."
-msgstr "前回完了したスキャンの結果を JSON でダウンロードします（形式はアドオンや外部ツール向けに公開されています）。このファイルにはサイトのファイルパスや URL が含まれるため、安全に保管してください。"
+msgstr "前回完了したスキャンの結果を JSON でダウンロードします (形式はアドオンや外部ツール向けに公開されています)。このファイルにはサイトのファイルパスや URL が含まれるため、安全に保管してください。"
 
 #: src/Admin/SettingsPage.php:563
 msgid "Download JSON report"
@@ -762,7 +762,7 @@ msgstr "WP-Cron はサイトへのアクセスがあったときにしか実行�
 
 #: src/Admin/SettingsPage.php:569
 msgid "If WP-CLI is not available (some shared hosts), call wp-cron.php instead:"
-msgstr "WP-CLI が使えない場合（一部の共用サーバー）は、代わりに wp-cron.php を呼び出してください:"
+msgstr "WP-CLI が使えない場合 (一部の共用サーバー) は、代わりに wp-cron.php を呼び出してください:"
 
 #: src/Admin/SettingsPage.php:571
 msgid "On Xserver, add the command in Server Panel → Cron settings. Use the full path to PHP or WP-CLI shown in the panel's help. When you use a server cron, you can add define( 'DISABLE_WP_CRON', true ); to wp-config.php."
@@ -877,13 +877,13 @@ msgstr "ほか %d 件"
 #: src/Checks/Dependencies/DependencyCheck.php:187
 #, php-format
 msgid "Update %1$s to %2$s or later (e.g. %3$s), deploy the result and run the scan again."
-msgstr "%1$s を %2$s 以降に更新し（例：%3$s）、反映してから再度スキャンしてください。"
+msgstr "%1$s を %2$s 以降に更新し (例：%3$s)、反映してから再度スキャンしてください。"
 
 #. translators: 1: package, 2: command.
 #: src/Checks/Dependencies/DependencyCheck.php:190
 #, php-format
 msgid "Update %1$s to a version without these vulnerabilities (e.g. %2$s), or replace it if no fix exists."
-msgstr "%1$s をこれらの脆弱性のないバージョンに更新してください（例：%2$s）。修正版がない場合は別のパッケージに置き換えてください。"
+msgstr "%1$s をこれらの脆弱性のないバージョンに更新してください (例：%2$s)。修正版がない場合は別のパッケージに置き換えてください。"
 
 #. translators: 1: number, 2: list of vulnerabilities.
 #: src/Checks/Dependencies/DependencyCheck.php:194
@@ -894,7 +894,7 @@ msgstr[0] "既知の脆弱性 %1$d 件：%2$s"
 
 #: src/Checks/Dependencies/DependencyCheck.php:199
 msgid "(Development dependency, installed on this server.)"
-msgstr "（開発用の依存パッケージですが、このサーバーにインストールされています。）"
+msgstr "(開発用の依存パッケージですが、このサーバーにインストールされています。)"
 
 #. translators: 1: package, 2: version.
 #: src/Checks/Dependencies/DependencyCheck.php:210
@@ -989,7 +989,7 @@ msgstr "不要になったログは削除し、WP_DEBUG_LOG には Web ルート
 
 #: src/Checks/Environment/WpConfigCheck.php:142
 msgid "Set the permissions to 400 or 440 (600/640 if your host requires write access)."
-msgstr "パーミッションを 400 または 440 に設定してください（ホスティング会社が書き込み権限を必要とする場合は 600/640）。"
+msgstr "パーミッションを 400 または 440 に設定してください (ホスティング会社が書き込み権限を必要とする場合は 600/640)。"
 
 #. translators: %s: permissions such as 666.
 #: src/Checks/Environment/WpConfigCheck.php:145
@@ -1035,7 +1035,7 @@ msgstr "リクエストに失敗しました：%s。再びチェックできる�
 
 #: src/Checks/External/AbstractExternalCheck.php:163
 msgid "Some hosts block requests from the server to itself (loopback). If the site works for visitors, ask your host to allow loopback requests or disable this check."
-msgstr "ホスティング会社によっては、サーバーから自分自身へのリクエスト（ループバック）をブロックしています。訪問者がサイトを問題なく閲覧できる場合は、ホスティング会社にループバックリクエストの許可を依頼するか、このチェックを無効にしてください。"
+msgstr "ホスティング会社によっては、サーバーから自分自身へのリクエスト (ループバック) をブロックしています。訪問者がサイトを問題なく閲覧できる場合は、ホスティング会社にループバックリクエストの許可を依頼するか、このチェックを無効にしてください。"
 
 #: src/Checks/External/DirectoryListingCheck.php:36
 msgid "Directory listing"
@@ -1043,7 +1043,7 @@ msgstr "ディレクトリ一覧表示"
 
 #: src/Checks/External/DirectoryListingCheck.php:45
 msgid "Checks whether wp-content/uploads and other directories show a list of their files (\"Index of /\")."
-msgstr "wp-content/uploads などのディレクトリで、ファイルの一覧（\"Index of /\"）が表示されないかチェックします。"
+msgstr "wp-content/uploads などのディレクトリで、ファイルの一覧 (\"Index of /\") が表示されないかチェックします。"
 
 #: src/Checks/External/DirectoryListingCheck.php:114
 msgid "Directory listing is enabled"
@@ -1055,7 +1055,7 @@ msgstr "このディレクトリのファイル一覧を誰でも見ることが
 
 #: src/Checks/External/DirectoryListingCheck.php:116
 msgid "Disable directory listings (\"Options -Indexes\" in .htaccess for Apache, \"autoindex off\" for nginx) or ask your host."
-msgstr "ディレクトリ一覧表示を無効にしてください（Apache は .htaccess に \"Options -Indexes\"、nginx は \"autoindex off\"）。またはホスティング会社に相談してください。"
+msgstr "ディレクトリ一覧表示を無効にしてください (Apache は .htaccess に \"Options -Indexes\"、nginx は \"autoindex off\")。またはホスティング会社に相談してください。"
 
 #: src/Checks/External/ExposedFilesCheck.php:37
 msgid "Exposed sensitive files"
@@ -1101,7 +1101,7 @@ msgstr "PHP のエラーログがダウンロードできます。ログから�
 
 #: src/Checks/External/ExposedFilesCheck.php:193
 msgid "Delete the log, and write logs outside the public directory (set WP_DEBUG_LOG to a private path)."
-msgstr "ログを削除し、ログは公開ディレクトリの外に書き出してください（WP_DEBUG_LOG に非公開のパスを設定）。"
+msgstr "ログを削除し、ログは公開ディレクトリの外に書き出してください (WP_DEBUG_LOG に非公開のパスを設定)。"
 
 #: src/Checks/External/ExposedFilesCheck.php:195
 msgid "A phpinfo() page is public. It shows the PHP version, extensions, paths and environment variables."
@@ -1173,11 +1173,11 @@ msgstr "暗号化されていない http:// でサイトを開いても、https:
 
 #: src/Checks/External/SecurityHeadersCheck.php:99
 msgid "Redirect all http:// requests to https:// with a 301 redirect (hosting panel setting or .htaccess)."
-msgstr "すべての http:// のリクエストを 301 リダイレクトで https:// に転送してください（ホスティングの管理画面の設定または .htaccess）。"
+msgstr "すべての http:// のリクエストを 301 リダイレクトで https:// に転送してください (ホスティングの管理画面の設定または .htaccess)。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:157
 msgid "Strict-Transport-Security (HSTS) is not set"
-msgstr "Strict-Transport-Security（HSTS）が未設定"
+msgstr "Strict-Transport-Security (HSTS) が未設定"
 
 #: src/Checks/External/SecurityHeadersCheck.php:157
 msgid "Without HSTS, browsers may still try http:// first, which allows downgrade attacks on public Wi-Fi."
@@ -1197,7 +1197,7 @@ msgstr "HSTS の max-age が 180 日未満です。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:159
 msgid "Use max-age=31536000 (one year) once the setting is confirmed to work."
-msgstr "設定が問題なく動作することを確認したら、max-age=31536000（1 年）を使用してください。"
+msgstr "設定が問題なく動作することを確認したら、max-age=31536000 (1 年) を使用してください。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:163
 msgid "X-Content-Type-Options is not set"
@@ -1259,7 +1259,7 @@ msgstr "Web サーバーのバージョンが公開されている"
 
 #: src/Checks/External/SecurityHeadersCheck.php:179
 msgid "Hide the version (e.g. ServerTokens Prod for Apache, server_tokens off for nginx) or ask your host."
-msgstr "バージョンを非表示にしてください（例：Apache は ServerTokens Prod、nginx は server_tokens off）。またはホスティング会社に相談してください。"
+msgstr "バージョンを非表示にしてください (例：Apache は ServerTokens Prod、nginx は server_tokens off)。またはホスティング会社に相談してください。"
 
 #. translators: %s: header value.
 #: src/Checks/External/SecurityHeadersCheck.php:184
@@ -1273,7 +1273,7 @@ msgstr "X-Powered-By で PHP のバージョンが公開されている"
 
 #: src/Checks/External/SecurityHeadersCheck.php:185
 msgid "Set expose_php = Off in php.ini (or .user.ini), or remove the header in the server configuration."
-msgstr "php.ini（または .user.ini）で expose_php = Off を設定するか、サーバーの設定でこのヘッダーを削除してください。"
+msgstr "php.ini (または .user.ini) で expose_php = Off を設定するか、サーバーの設定でこのヘッダーを削除してください。"
 
 #. translators: %s: WordPress version.
 #: src/Checks/External/SecurityHeadersCheck.php:189
@@ -1307,7 +1307,7 @@ msgstr "ログイン情報、Cookie、フォームのデータが暗号化され
 
 #: src/Checks/External/TlsCheck.php:110
 msgid "Enable a free certificate (e.g. Let's Encrypt) in your hosting panel and change the WordPress and site addresses to https://."
-msgstr "ホスティングの管理画面で無料の証明書（例：Let's Encrypt）を有効にし、WordPress アドレスとサイトアドレスを https:// に変更してください。"
+msgstr "ホスティングの管理画面で無料の証明書 (例：Let's Encrypt) を有効にし、WordPress アドレスとサイトアドレスを https:// に変更してください。"
 
 #: src/Checks/External/TlsCheck.php:123
 msgid "The certificate could not be checked on this server"
@@ -1373,7 +1373,7 @@ msgstr "証明書がホスト名と一致しない"
 
 #: src/Checks/External/TlsCheck.php:192
 msgid "Issue a certificate that includes this host name (with and without www if both are used)."
-msgstr "このホスト名を含む証明書を発行してください（www あり・なしの両方を使っている場合は両方）。"
+msgstr "このホスト名を含む証明書を発行してください (www あり・なしの両方を使っている場合は両方)。"
 
 #: src/Checks/External/TlsCheck.php:198
 msgid "The certificate is self-signed"
@@ -1421,7 +1421,7 @@ msgstr "ファイルの整合性"
 
 #: src/Checks/Files/IntegrityCheck.php:51
 msgid "Detects files added, changed or deleted since the approved baseline (sha256)."
-msgstr "承認したベースライン以降に追加・変更・削除されたファイルを検出します（sha256）。"
+msgstr "承認したベースライン以降に追加・変更・削除されたファイルを検出します (sha256)。"
 
 #: src/Checks/Files/IntegrityCheck.php:74
 msgid "File could not be read"
@@ -1477,7 +1477,7 @@ msgstr "ファイルのパーミッション"
 
 #: src/Checks/Files/PermissionCheck.php:48
 msgid "Finds files and directories that every user on the server can write to (e.g. 777, 666)."
-msgstr "サーバー上のすべてのユーザーが書き込めるファイルやディレクトリ（例：777、666）を検出します。"
+msgstr "サーバー上のすべてのユーザーが書き込めるファイルやディレクトリ (例：777、666) を検出します。"
 
 #: src/Checks/Files/PermissionCheck.php:82
 #: src/Checks/Files/PermissionCheck.php:130
@@ -1494,7 +1494,7 @@ msgstr "ディレクトリのパーミッションは %s です。サーバー�
 #: src/Checks/Files/PermissionCheck.php:85
 #: src/Checks/Files/PermissionCheck.php:133
 msgid "Set directories to 755 (or 750) and files to 644 (or 640)."
-msgstr "ディレクトリは 755（または 750）、ファイルは 644（または 640）に設定してください。"
+msgstr "ディレクトリは 755 (または 750)、ファイルは 644 (または 640) に設定してください。"
 
 #: src/Checks/Files/PermissionCheck.php:108
 msgid "World-writable file"
@@ -1508,7 +1508,7 @@ msgstr "ファイルのパーミッションは %s です。サーバー上の�
 
 #: src/Checks/Files/PermissionCheck.php:111
 msgid "Set files to 644 (or 640)."
-msgstr "ファイルは 644（または 640）に設定してください。"
+msgstr "ファイルは 644 (または 640) に設定してください。"
 
 #: src/Checks/Files/SuspiciousFileCheck.php:67
 msgid "Suspicious files"
@@ -1624,7 +1624,7 @@ msgstr "%1$s %2$s のサポート終了が間近"
 #: src/Checks/Php/DatabaseVersionCheck.php:129
 #, php-format
 msgid "Security support ends on %1$s (in %2$d days)."
-msgstr "セキュリティサポートは %1$s に終了します（残り %2$d 日）。"
+msgstr "セキュリティサポートは %1$s に終了します (残り %2$d 日)。"
 
 #: src/Checks/Php/DatabaseVersionCheck.php:130
 msgid "Plan a database upgrade with your hosting provider."
@@ -1648,7 +1648,7 @@ msgstr "PHP のエラーが訪問者に表示されています。エラーメ�
 
 #: src/Checks/Php/PhpIniCheck.php:81
 msgid "Set display_errors = Off and log errors instead (log_errors = On)."
-msgstr "display_errors = Off に設定し、代わりにエラーをログに記録してください（log_errors = On）。"
+msgstr "display_errors = Off に設定し、代わりにエラーをログに記録してください (log_errors = On)。"
 
 #: src/Checks/Php/PhpIniCheck.php:82
 msgid "expose_php is on"
@@ -1660,7 +1660,7 @@ msgstr "PHP のバージョンが X-Powered-By ヘッダーで送信されてお
 
 #: src/Checks/Php/PhpIniCheck.php:82
 msgid "Set expose_php = Off in php.ini (or the hosting control panel)."
-msgstr "php.ini（またはホスティングのコントロールパネル）で expose_php = Off に設定してください。"
+msgstr "php.ini (またはホスティングのコントロールパネル) で expose_php = Off に設定してください。"
 
 #: src/Checks/Php/PhpIniCheck.php:83
 msgid "allow_url_include is on"
@@ -1680,7 +1680,7 @@ msgstr "allow_url_fopen が有効"
 
 #: src/Checks/Php/PhpIniCheck.php:84
 msgid "File functions can open remote URLs. WordPress does not need this (it uses the HTTP API), but some code may rely on it."
-msgstr "ファイル関数でリモートの URL を開けます。WordPress 自体には不要です（HTTP API を使用します）が、これに依存するコードがある場合があります。"
+msgstr "ファイル関数でリモートの URL を開けます。WordPress 自体には不要です (HTTP API を使用します) が、これに依存するコードがある場合があります。"
 
 #: src/Checks/Php/PhpIniCheck.php:84
 msgid "Turn it off if no code on the site depends on it."
@@ -1716,7 +1716,7 @@ msgstr "PHP のバージョン"
 
 #: src/Checks/Php/PhpVersionCheck.php:61
 msgid "Checks end of life, missing patch releases and known vulnerabilities (CVE) of the running PHP version."
-msgstr "実行中の PHP のバージョンについて、サポート終了、未適用のパッチリリース、既知の脆弱性（CVE）をチェックします。"
+msgstr "実行中の PHP のバージョンについて、サポート終了、未適用のパッチリリース、既知の脆弱性 (CVE) をチェックします。"
 
 #. translators: %s: PHP version.
 #: src/Checks/Php/PhpVersionCheck.php:92
@@ -1750,7 +1750,7 @@ msgstr "PHP %s のサポート終了が近づいています"
 #: src/Checks/Php/PhpVersionCheck.php:111
 #, php-format
 msgid "Security support for PHP %1$s ends on %2$s (in %3$d days)."
-msgstr "PHP %1$s のセキュリティサポートは %2$s に終了します（残り %3$d 日）。"
+msgstr "PHP %1$s のセキュリティサポートは %2$s に終了します (残り %3$d 日)。"
 
 #: src/Checks/Php/PhpVersionCheck.php:112
 msgid "Plan an upgrade to a newer PHP version."
@@ -1791,7 +1791,7 @@ msgstr[0] "PHP %2$s の既知の脆弱性 %1$d 件"
 #: src/Checks/Php/PhpVersionCheck.php:170
 #, php-format
 msgid "The National Vulnerability Database lists vulnerabilities for this exact PHP version. The most severe is %1$s (CVSS %2$s)."
-msgstr "米国の脆弱性データベース（NVD）に、この PHP のバージョンに該当する脆弱性が登録されています。最も深刻なものは %1$s（CVSS %2$s）です。"
+msgstr "米国の脆弱性データベース (NVD) に、この PHP のバージョンに該当する脆弱性が登録されています。最も深刻なものは %1$s (CVSS %2$s) です。"
 
 #: src/Checks/Php/PhpVersionCheck.php:171
 msgid "Update to the latest patch release of a supported PHP version."
@@ -1878,7 +1878,7 @@ msgstr "%1$s %2$s のセキュリティチェック結果"
 
 #: src/Notifications/EmailChannel.php:226
 msgid "end of life (no security updates)"
-msgstr "サポート終了（セキュリティ更新なし）"
+msgstr "サポート終了 (セキュリティ更新なし)"
 
 #. translators: %s: version.
 #: src/Notifications/EmailChannel.php:233
@@ -1911,7 +1911,7 @@ msgstr "形式"
 
 #: src/Notifications/EmailChannel.php:310
 msgid "HTML (with plain-text alternative)"
-msgstr "HTML（プレーンテキスト版付き）"
+msgstr "HTML (プレーンテキスト版付き)"
 
 #: src/Notifications/EmailChannel.php:311
 msgid "Plain text"
@@ -2053,7 +2053,7 @@ msgstr "リモートまたはストリームからのファイルインクルー
 
 #: src/Rules/RuleMessages.php:74
 msgid "include/require with a URL or stream wrapper (http://, php://, data://) executes code from outside the server."
-msgstr "URL やストリームラッパー（http://、php://、data://）を指定した include/require は、サーバー外のコードを実行します。"
+msgstr "URL やストリームラッパー (http://、php://、data://) を指定した include/require は、サーバー外のコードを実行します。"
 
 #: src/Rules/RuleMessages.php:75
 msgid "Include only local files. Remove the statement and investigate how it got there."
@@ -2065,7 +2065,7 @@ msgstr "外部 URL の読み込み"
 
 #: src/Rules/RuleMessages.php:79
 msgid "The code fetches content from a fixed external URL. This can be legitimate (APIs) but is also used to download payloads."
-msgstr "コードが固定の外部 URL からコンテンツを取得しています。正当な場合（API など）もありますが、悪意のあるデータのダウンロードにも使われます。"
+msgstr "コードが固定の外部 URL からコンテンツを取得しています。正当な場合 (API など) もありますが、悪意のあるデータのダウンロードにも使われます。"
 
 #: src/Rules/RuleMessages.php:80
 msgid "Confirm that the URL is expected and that the response is not executed or output without escaping."
@@ -2161,7 +2161,7 @@ msgstr "リクエストのデータをエスケープせずに出力"
 
 #: src/Rules/RuleMessages.php:119
 msgid "A value from $_GET/$_POST/$_REQUEST/$_COOKIE is printed directly, which allows cross-site scripting (XSS)."
-msgstr "$_GET/$_POST/$_REQUEST/$_COOKIE の値がそのまま出力されており、クロスサイトスクリプティング（XSS）が可能になります。"
+msgstr "$_GET/$_POST/$_REQUEST/$_COOKIE の値がそのまま出力されており、クロスサイトスクリプティング (XSS) が可能になります。"
 
 #: src/Rules/RuleMessages.php:120
 msgid "Escape on output with esc_html(), esc_attr() or esc_url() and sanitize on input."
@@ -2221,7 +2221,7 @@ msgstr "nonce をチェックしない AJAX/admin-post ハンドラー"
 
 #: src/Rules/RuleMessages.php:144
 msgid "The handler does not call check_ajax_referer(), check_admin_referer() or wp_verify_nonce(), so requests can be forged (CSRF)."
-msgstr "ハンドラーが check_ajax_referer()、check_admin_referer()、wp_verify_nonce() のいずれも呼び出していないため、リクエストを偽造される（CSRF）おそれがあります。"
+msgstr "ハンドラーが check_ajax_referer()、check_admin_referer()、wp_verify_nonce() のいずれも呼び出していないため、リクエストを偽造される (CSRF) おそれがあります。"
 
 #: src/Rules/RuleMessages.php:145
 msgid "Verify a nonce at the start of the handler."
@@ -2233,7 +2233,7 @@ msgstr "権限をチェックしない AJAX/admin-post ハンドラー"
 
 #: src/Rules/RuleMessages.php:149
 msgid "Any logged-in user (including subscribers) can call this handler because current_user_can() is not checked."
-msgstr "current_user_can() がチェックされていないため、ログインしているユーザーなら誰でも（購読者を含む）このハンドラーを呼び出せます。"
+msgstr "current_user_can() がチェックされていないため、ログインしているユーザーなら誰でも (購読者を含む) このハンドラーを呼び出せます。"
 
 #: src/Rules/RuleMessages.php:150
 msgid "Check the required capability with current_user_can() before doing anything."
@@ -2249,7 +2249,7 @@ msgstr "このルートには permission_callback がないため、アクセス
 
 #: src/Rules/RuleMessages.php:155
 msgid "Add a permission_callback that checks capabilities (use __return_true only for truly public data)."
-msgstr "権限をチェックする permission_callback を追加してください（__return_true は本当に公開してよいデータの場合にのみ使用してください）。"
+msgstr "権限をチェックする permission_callback を追加してください (__return_true は本当に公開してよいデータの場合にのみ使用してください)。"
 
 #: src/Rules/RuleMessages.php:158
 msgid "Public REST route"
@@ -2257,7 +2257,7 @@ msgstr "公開されている REST ルート"
 
 #: src/Rules/RuleMessages.php:159
 msgid "The route is open to everyone (permission_callback is __return_true)."
-msgstr "このルートは誰でもアクセスできます（permission_callback が __return_true）。"
+msgstr "このルートは誰でもアクセスできます (permission_callback が __return_true)。"
 
 #: src/Rules/RuleMessages.php:160
 msgid "Confirm that the route only exposes public data and changes nothing."
@@ -2309,11 +2309,11 @@ msgstr "ディレクトリを PHP から読み取れません。"
 
 #: src/Scan/PathValidator.php:141
 msgid "This is the WordPress folder or one of its parent folders, so WordPress itself would be scanned. Register the folder of the other program instead (e.g. …/public_html/lp)."
-msgstr "WordPress のフォルダー、またはその親フォルダーです。このまま登録すると WordPress 本体がスキャン対象になってしまいます。ほかのプログラムのフォルダー（例：…/public_html/lp）を登録してください。"
+msgstr "WordPress のフォルダー、またはその親フォルダーです。このまま登録すると WordPress 本体がスキャン対象になってしまいます。ほかのプログラムのフォルダー (例：…/public_html/lp) を登録してください。"
 
 #: src/Scan/PathValidator.php:147
 msgid "This folder is part of WordPress (wp-admin, wp-includes or wp-content such as uploads), which cannot be registered here. Select themes and custom plugins above; uploads are checked automatically."
-msgstr "このフォルダーは WordPress の一部（wp-admin、wp-includes、uploads などの wp-content）のため、ここでは登録できません。テーマと自作プラグインは上で選択してください。uploads は自動でチェックされます。"
+msgstr "このフォルダーは WordPress の一部 (wp-admin、wp-includes、uploads などの wp-content) のため、ここでは登録できません。テーマと自作プラグインは上で選択してください。uploads は自動でチェックされます。"
 
 #: src/Scan/Scanner.php:390
 msgid "File limit reached"
@@ -2393,15 +2393,15 @@ msgstr "重要度別の未解決の問題"
 
 #: templates/email/summary-text.php:35
 msgid "Details are available only in the dashboard (they are not included in email for security reasons):"
-msgstr "詳細はダッシュボードでのみ確認できます（セキュリティ上の理由からメールには含まれていません）:"
+msgstr "詳細はダッシュボードでのみ確認できます (セキュリティ上の理由からメールには含まれていません):"
 
 #: src/Admin/BaselinePanel.php:84
 msgid "The baseline is the list of fingerprints (sha256 hashes) of every file in your scan targets, recorded as the trusted state. Each scan compares the current files with it and reports added, changed and deleted files as \"File integrity\" findings. The first scan of a target records the baseline automatically."
-msgstr "ベースラインとは、スキャン対象のすべてのファイルの指紋（sha256 ハッシュ）を「正しい状態」として記録したものです。スキャンのたびに現在のファイルと比較し、追加・変更・削除されたファイルを「ファイルの整合性」の検出結果として報告します。各対象の初回スキャン時に自動で記録されます。"
+msgstr "ベースラインとは、スキャン対象のすべてのファイルの指紋 (sha256 ハッシュ) を「正しい状態」として記録したものです。スキャンのたびに現在のファイルと比較し、追加・変更・削除されたファイルを「ファイルの整合性」の検出結果として報告します。各対象の初回スキャン時に自動で記録されます。"
 
 #: src/Admin/BaselinePanel.php:85
 msgid "When you changed files yourself (theme update, deployment, edits):"
-msgstr "自分でファイルを変更したとき（テーマの更新、デプロイ、編集など）："
+msgstr "自分でファイルを変更したとき (テーマの更新、デプロイ、編集など)："
 
 #: src/Admin/BaselinePanel.php:87
 msgid "Run a scan so that the latest files are recorded."
@@ -2460,7 +2460,7 @@ msgstr "複数のディレクトリをまとめて追加できます。空の行
 
 #: src/Admin/SettingsPage.php:318
 msgid "WordPress root (ABSPATH)"
-msgstr "WordPress のルート（ABSPATH）"
+msgstr "WordPress のルート (ABSPATH)"
 
 #: src/Admin/SettingsPage.php:322
 msgid "Document root"
@@ -2468,7 +2468,7 @@ msgstr "ドキュメントルート"
 
 #: src/Admin/SettingsPage.php:338
 msgid "Paths on this server (for reference)"
-msgstr "このサーバーのパス（参照用）"
+msgstr "このサーバーのパス (参照用)"
 
 #: src/Admin/SettingsPage.php:345
 msgid "Click a folder from the server root to the WordPress root to insert it into an empty Path field, then append the rest of the path."
@@ -2500,7 +2500,7 @@ msgstr "テーマのフォルダーです。テーマはここでは登録せず
 #: src/Admin/SettingsPage.php:284
 #: src/Scan/PluginTargetProvider.php:135
 msgid "Must-use plugins (mu-plugins)"
-msgstr "マストユースプラグイン（mu-plugins）"
+msgstr "マストユースプラグイン (mu-plugins)"
 
 #: src/Admin/Ui.php:76
 msgid "Plugin"
@@ -2512,7 +2512,7 @@ msgstr "スキャンするプラグイン"
 
 #: src/Admin/SettingsPage.php:264
 msgid "Select plugins you or your client developed (custom plugins). Plugins distributed on WordPress.org are not scanned because they are maintained and checked for vulnerabilities by their authors and WordPress.org. Nothing is scanned unless you select it."
-msgstr "自社やクライアントが開発したプラグイン（自作プラグイン）を選択してください。WordPress.org で配布されているプラグインは、作者と WordPress.org が保守・脆弱性の管理を行っているため対象外です。選択しない限りスキャンされません。"
+msgstr "自社やクライアントが開発したプラグイン (自作プラグイン) を選択してください。WordPress.org で配布されているプラグインは、作者と WordPress.org が保守・脆弱性の管理を行っているため対象外です。選択しない限りスキャンされません。"
 
 #: src/Admin/SettingsPage.php:267
 msgid "No custom plugins were found."
@@ -2531,7 +2531,7 @@ msgstr "plugins フォルダー直下に置かれた単一ファイルのプラ�
 #, php-format
 msgid "%d plugin from WordPress.org (not scanned)"
 msgid_plural "%d plugins from WordPress.org (not scanned)"
-msgstr[0] "WordPress.org のプラグイン %d 件（スキャン対象外）"
+msgstr[0] "WordPress.org のプラグイン %d 件 (スキャン対象外)"
 
 #: src/Admin/Admin.php:199
 msgid "Use external vulnerability databases?"
@@ -2539,7 +2539,7 @@ msgstr "外部の脆弱性データベースを利用しますか？"
 
 #: src/Admin/Admin.php:200
 msgid "Keep It Peace can look up support periods and known vulnerabilities online. It then sends your PHP version, your database type and version, and the names and versions of Composer/npm packages found in scanned folders to endoflife.date, php.net, NVD (NIST) and OSV.dev. Your site URL, file contents and personal data are never sent."
-msgstr "Keep It Peace は、サポート期間と既知の脆弱性をオンラインで調べることができます。その場合、PHP のバージョン、データベースの種類とバージョン、スキャン対象のフォルダにある Composer / npm パッケージの名前とバージョンを、endoflife.date・php.net・NVD（NIST）・OSV.dev に送信します。サイトの URL、ファイルの内容、個人情報は送信しません。"
+msgstr "Keep It Peace は、サポート期間と既知の脆弱性をオンラインで調べることができます。その場合、PHP のバージョン、データベースの種類とバージョン、スキャン対象のフォルダにある Composer / npm パッケージの名前とバージョンを、endoflife.date・php.net・NVD (NIST)・OSV.dev に送信します。サイトの URL、ファイルの内容、個人情報は送信しません。"
 
 #: src/Admin/Admin.php:201
 msgid "Until you agree, nothing is sent and support periods are checked with data bundled with the plugin. You can change this at any time in Settings → External services."
@@ -2564,7 +2564,7 @@ msgstr "外部データベースは利用しません。設定 → 外部サー�
 #: src/Admin/DashboardPage.php:176
 #: src/Admin/DashboardPage.php:195
 msgid "External databases not used (checked with bundled data)"
-msgstr "外部データベース未使用（同梱データで判定）"
+msgstr "外部データベース未使用 (同梱データで判定)"
 
 #: src/Admin/SettingsPage.php:527
 msgid "Off by default: nothing is sent to these services until you enable this option. Your site URL, file contents and personal data are never sent. Results are cached. While disabled, a bundled snapshot is used for support periods."
