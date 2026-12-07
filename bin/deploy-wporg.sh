@@ -6,6 +6,12 @@
 #
 # Requirements: subversion (brew install subversion), rsync.
 # SVN credentials: WordPress.org username + SVN password (Profile → Account & Security).
+# Set SVN_USERNAME to pass the username (e.g. SVN_USERNAME=ikumackarel bin/deploy-wporg.sh --commit).
+#
+# Without a local svn (e.g. Intel Homebrew on Apple Silicon cannot install it), run it in Docker:
+#   docker run --rm -it -e SVN_USERNAME=ikumackarel -v "$PWD":/repo \
+#     -v "$HOME/.cache/keep-it-peace-svn":/root/.cache/keep-it-peace-svn -w /repo alpine:3.20 \
+#     sh -c 'apk add -q bash subversion rsync git && git config --global --add safe.directory /repo && bash bin/deploy-wporg.sh --commit'
 # Directory assets for the plugin page go in .wordpress-org/ (banner-*.png, icon-*.png, screenshot-N.png).
 set -euo pipefail
 
@@ -32,6 +38,9 @@ if [ -n "$(git -C "$ROOT" status --porcelain -- . ':!composer.lock')" ]; then
 fi
 
 if [ -d "$SVN_DIR/.svn" ]; then
+	# Start from the server state: drop what an earlier (dry) run prepared but did not commit.
+	svn revert -q -R "$SVN_DIR"
+	svn status --no-ignore "$SVN_DIR" | awk '/^[?I]/ {sub(/^[?I] +/, ""); print}' | while IFS= read -r p; do rm -rf "$p"; done
 	svn update -q "$SVN_DIR"
 else
 	svn checkout -q --depth immediates "$SVN_URL" "$SVN_DIR"
@@ -68,7 +77,11 @@ done
 
 svn status
 if [ "$COMMIT" -eq 1 ]; then
-	svn commit -m "Release $VERSION"
+	if [ -n "${SVN_USERNAME:-}" ]; then
+		svn commit --username "$SVN_USERNAME" -m "Release $VERSION"
+	else
+		svn commit -m "Release $VERSION"
+	fi
 	echo "Released $VERSION: https://wordpress.org/plugins/$SLUG/"
 else
 	echo "Dry run. Review the changes above, then run: bin/deploy-wporg.sh --commit"
