@@ -83,7 +83,7 @@ msgstr "スキャンに失敗しました。詳細はスキャン履歴を確認
 #: src/Admin/Admin.php:187
 #, php-format
 msgid "Request failed: %s"
-msgstr "リクエストに失敗しました：%s"
+msgstr "リクエストに失敗しました: %s"
 
 #: src/Admin/Admin.php:229
 #: src/Admin/DashboardPage.php:253
@@ -139,7 +139,7 @@ msgstr "この操作を行う権限がありません。"
 #, php-format
 msgid "%d file recorded."
 msgid_plural "%d files recorded."
-msgstr[0] "%d 件のファイルを記録しました。"
+msgstr[0] "%d件のファイルを記録しました。"
 
 #: src/Admin/DashboardPage.php:57
 msgid "Scan now"
@@ -154,7 +154,7 @@ msgstr "未解決の問題"
 #: src/Admin/DashboardPage.php:82
 #, php-format
 msgid "Last scan: %1$d new, %2$d resolved, %3$d ongoing"
-msgstr "前回のスキャン：新規 %1$d 件、解決済み %2$d 件、継続中 %3$d 件"
+msgstr "前回のスキャン: 新規%1$d件、解決済み%2$d件、継続中%3$d件"
 
 #: src/Admin/DashboardPage.php:89
 msgid "Scans"
@@ -224,7 +224,7 @@ msgstr "SSL 証明書"
 #, php-format
 msgid "%d day left"
 msgid_plural "%d days left"
-msgstr[0] "残り %d 日"
+msgstr[0] "残り%d日"
 
 #. translators: %s: date.
 #: src/Admin/DashboardPage.php:184
@@ -237,14 +237,14 @@ msgstr "%s までセキュリティサポート"
 #: src/Admin/DashboardPage.php:188
 #, php-format
 msgid "Update available: %s"
-msgstr "アップデートあり：%s"
+msgstr "アップデートあり: %s"
 
 #. translators: %d: number of CVEs.
 #: src/Admin/DashboardPage.php:192
 #, php-format
 msgid "%d known vulnerability (NVD)"
 msgid_plural "%d known vulnerabilities (NVD)"
-msgstr[0] "既知の脆弱性 %d 件 (NVD)"
+msgstr[0] "既知の脆弱性%d件 (NVD)"
 
 #: src/Admin/DashboardPage.php:213
 msgid "Most severe open issues"
@@ -400,7 +400,7 @@ msgstr "ステータスを変更"
 
 #: src/Admin/FindingsPage.php:204
 msgid "Note (e.g. why it is ignored)"
-msgstr "メモ (例：無視する理由)"
+msgstr "メモ (例: 無視する理由)"
 
 #: src/Admin/FindingsPage.php:207
 msgid "Ignored findings about a file become active again when the file changes."
@@ -470,7 +470,7 @@ msgstr "手動"
 #: src/Admin/ScansPage.php:88
 #, php-format
 msgid "History is kept for %d days."
-msgstr "履歴は %d 日間保存されます。"
+msgstr "履歴は%d日間保存されます。"
 
 #: src/Admin/ScansPage.php:95
 msgid "Started"
@@ -544,7 +544,7 @@ msgstr "日"
 
 #: src/Admin/SettingsPage.php:166
 msgid "0 keeps history forever."
-msgstr "0 にすると履歴を無期限に保存します。"
+msgstr "0にすると履歴を無期限に保存します。"
 
 #: src/Admin/SettingsPage.php:185
 msgid "Themes to scan"
@@ -567,7 +567,7 @@ msgstr "何も選択しない場合は、有効なテーマとその親テーマ
 #: src/Admin/SettingsPage.php:204
 #, php-format
 msgid "Currently scanned: %s"
-msgstr "現在のスキャン対象：%s"
+msgstr "現在のスキャン対象: %s"
 
 #: src/Admin/SettingsPage.php:211
 msgid "Directories outside WordPress"
@@ -585,7 +585,7 @@ msgstr "外部チェックの追加 URL"
 #: src/Admin/SettingsPage.php:236
 #, php-format
 msgid "One URL per line. %s is always checked. Only URLs on your own domain (including subdomains) are accepted."
-msgstr "1 行に 1 つの URL を入力してください。%s は常にチェックされます。自分のドメイン (サブドメインを含む) の URL のみ受け付けます。"
+msgstr "1行に1つの URL を入力してください。%s は常にチェックされます。自分のドメイン (サブドメインを含む) の URL のみ受け付けます。"
 
 #: src/Admin/SettingsPage.php:368
 msgid "Add a directory"
@@ -609,7 +609,7 @@ msgstr "チェックと除外"
 
 #: src/Admin/SettingsPage.php:398
 msgid "Additional exclude patterns (one per line)"
-msgstr "追加の除外パターン (1 行に 1 つ)"
+msgstr "追加の除外パターン (1行に1つ)"
 
 #: src/Admin/SettingsPage.php:403
 msgid "Remove this directory"
@@ -625,7 +625,7 @@ msgstr "除外パターン"
 
 #: src/Admin/SettingsPage.php:435
 msgid "One pattern per line. Without \"/\" a pattern matches any file or folder name (e.g. node_modules, *.min.js). With \"/\" it matches the path from the target root (e.g. assets/vendor/*)."
-msgstr "1 行に 1 つのパターンを入力してください。「/」を含まないパターンは、任意のファイル名またはフォルダ名に一致します (例：node_modules、*.min.js)。「/」を含むパターンは、対象のルートからのパスに一致します (例：assets/vendor/*)。"
+msgstr "1行に1つのパターンを入力してください。「/」を含まないパターンは、任意のファイル名またはフォルダ名に一致します (例: node_modules、*.min.js)。「/」を含むパターンは、対象のルートからのパスに一致します (例: assets/vendor/*)。"
 
 #: src/Admin/SettingsPage.php:439
 msgid "Maximum file size for code analysis"
@@ -637,7 +637,7 @@ msgstr "対象ごとの最大ファイル数"
 
 #: src/Admin/SettingsPage.php:446
 msgid "0 means no limit."
-msgstr "0 は無制限を意味します。"
+msgstr "0は無制限を意味します。"
 
 #: src/Admin/SettingsPage.php:463
 msgid "Send a report"
@@ -671,19 +671,19 @@ msgstr "テストを送信 (%s)"
 
 #: src/Admin/SettingsPage.php:516
 msgid "Support periods of PHP, MySQL and MariaDB. Sends: product name only."
-msgstr "PHP、MySQL、MariaDB のサポート期間。送信内容：製品名のみ。"
+msgstr "PHP、MySQL、MariaDB のサポート期間。送信内容: 製品名のみ。"
 
 #: src/Admin/SettingsPage.php:517
 msgid "Latest PHP patch release. Sends: PHP release series (e.g. 8.2)."
-msgstr "PHP の最新パッチリリース。送信内容：PHP のリリース系列 (例：8.2)。"
+msgstr "PHP の最新パッチリリース。送信内容: PHP のリリース系列 (例: 8.2)。"
 
 #: src/Admin/SettingsPage.php:518
 msgid "Known vulnerabilities of your PHP version. Sends: PHP version (e.g. 8.2.10)."
-msgstr "お使いの PHP バージョンの既知の脆弱性。送信内容：PHP のバージョン (例：8.2.10)。"
+msgstr "お使いの PHP バージョンの既知の脆弱性。送信内容: PHP のバージョン (例: 8.2.10)。"
 
 #: src/Admin/SettingsPage.php:519
 msgid "Known vulnerabilities of Composer and npm packages. Sends: package names and versions."
-msgstr "Composer と npm のパッケージの既知の脆弱性。送信内容：パッケージ名とバージョン。"
+msgstr "Composer と npm のパッケージの既知の脆弱性。送信内容: パッケージ名とバージョン。"
 
 #: src/Admin/SettingsPage.php:524
 msgid "External APIs"
@@ -786,7 +786,7 @@ msgstr "ルールセット"
 
 #: src/Admin/BaselinePanel.php:213
 msgid "Approve the current files as the trusted baseline?"
-msgstr "現在のファイルを信頼できるベースラインとして承認しますか？"
+msgstr "現在のファイルを信頼できるベースラインとして承認しますか ?"
 
 #: src/Admin/SettingsPage.php:604
 msgid "Keep It Peace Pro"
@@ -794,7 +794,7 @@ msgstr "Keep It Peace Pro"
 
 #: src/Admin/SettingsPage.php:605
 msgid "Monitor many sites from one dashboard, get alerts when a site stops reporting, send monthly PDF reports to clients and use Slack or Chatwork notifications."
-msgstr "複数のサイトを 1 つのダッシュボードで監視し、サイトからの報告が途絶えたときにアラートを受け取り、クライアントに毎月 PDF レポートを送り、Slack や Chatwork で通知を受け取れます。"
+msgstr "複数のサイトを1つのダッシュボードで監視し、サイトからの報告が途絶えたときにアラートを受け取り、クライアントに毎月 PDF レポートを送り、Slack や Chatwork で通知を受け取れます。"
 
 #: src/Admin/SettingsPage.php:606
 msgid "Learn more"
@@ -861,7 +861,7 @@ msgstr "ファイルが読み取れないか、大きすぎるか、正しい JS
 #: src/Checks/Dependencies/DependencyCheck.php:116
 #, php-format
 msgid "OSV.dev could not be reached: %s. Previous results are kept."
-msgstr "OSV.dev に接続できませんでした：%s。以前の結果はそのまま保持されます。"
+msgstr "OSV.dev に接続できませんでした: %s。以前の結果はそのまま保持されます。"
 
 #: src/Checks/Dependencies/DependencyCheck.php:118
 msgid "Dependencies could not be checked"
@@ -871,26 +871,26 @@ msgstr "依存パッケージをチェックできませんでした"
 #: src/Checks/Dependencies/DependencyCheck.php:178
 #, php-format
 msgid "and %d more"
-msgstr "ほか %d 件"
+msgstr "ほか%d件"
 
 #. translators: 1: package, 2: version, 3: command.
 #: src/Checks/Dependencies/DependencyCheck.php:187
 #, php-format
 msgid "Update %1$s to %2$s or later (e.g. %3$s), deploy the result and run the scan again."
-msgstr "%1$s を %2$s 以降に更新し (例：%3$s)、反映してから再度スキャンしてください。"
+msgstr "%1$s を %2$s 以降に更新し (例: %3$s)、反映してから再度スキャンしてください。"
 
 #. translators: 1: package, 2: command.
 #: src/Checks/Dependencies/DependencyCheck.php:190
 #, php-format
 msgid "Update %1$s to a version without these vulnerabilities (e.g. %2$s), or replace it if no fix exists."
-msgstr "%1$s をこれらの脆弱性のないバージョンに更新してください (例：%2$s)。修正版がない場合は別のパッケージに置き換えてください。"
+msgstr "%1$s をこれらの脆弱性のないバージョンに更新してください (例: %2$s)。修正版がない場合は別のパッケージに置き換えてください。"
 
 #. translators: 1: number, 2: list of vulnerabilities.
 #: src/Checks/Dependencies/DependencyCheck.php:194
 #, php-format
 msgid "%1$d known vulnerability: %2$s"
 msgid_plural "%1$d known vulnerabilities: %2$s"
-msgstr[0] "既知の脆弱性 %1$d 件：%2$s"
+msgstr[0] "既知の脆弱性%1$d件: %2$s"
 
 #: src/Checks/Dependencies/DependencyCheck.php:199
 msgid "(Development dependency, installed on this server.)"
@@ -900,7 +900,7 @@ msgstr "(開発用の依存パッケージですが、このサーバーにイ�
 #: src/Checks/Dependencies/DependencyCheck.php:210
 #, php-format
 msgid "Vulnerable package: %1$s %2$s"
-msgstr "脆弱性のあるパッケージ：%1$s %2$s"
+msgstr "脆弱性のあるパッケージ: %1$s %2$s"
 
 #: src/Checks/Dependencies/DependencyCheck.php:248
 msgid "Run the scan again later. You can disable this check in the settings."
@@ -1031,7 +1031,7 @@ msgstr "外部チェックのためにサイトに接続できない"
 #: src/Checks/External/AbstractExternalCheck.php:162
 #, php-format
 msgid "The request failed: %s. Previous results of this check are kept until the site can be checked again."
-msgstr "リクエストに失敗しました：%s。再びチェックできるようになるまで、このチェックの以前の結果は保持されます。"
+msgstr "リクエストに失敗しました: %s。再びチェックできるようになるまで、このチェックの以前の結果は保持されます。"
 
 #: src/Checks/External/AbstractExternalCheck.php:163
 msgid "Some hosts block requests from the server to itself (loopback). If the site works for visitors, ask your host to allow loopback requests or disable this check."
@@ -1069,7 +1069,7 @@ msgstr ".env、.git、wp-config.php のバックアップ、SQL ダンプ、debu
 #: src/Checks/External/ExposedFilesCheck.php:138
 #, php-format
 msgid "Publicly accessible: %s"
-msgstr "公開されているファイル：%s"
+msgstr "公開されているファイル: %s"
 
 #: src/Checks/External/ExposedFilesCheck.php:184
 msgid "Delete the file from the public directory, or block access to it in the server configuration. Change any passwords or keys it contains."
@@ -1161,7 +1161,7 @@ msgstr "セキュリティヘッダー"
 
 #: src/Checks/External/SecurityHeadersCheck.php:45
 msgid "Checks HSTS, X-Content-Type-Options, clickjacking protection, Referrer-Policy and Content-Security-Policy, the redirect from HTTP to HTTPS, and whether server, PHP or WordPress versions are revealed."
-msgstr "HSTS、X-Content-Type-Options、クリックジャッキング対策、Referrer-Policy、Content-Security-Policy、HTTP から HTTPS へのリダイレクト、およびサーバー・PHP・WordPress のバージョンが公開されていないかをチェックします。"
+msgstr "HSTS、X-Content-Type-Options、クリックジャッキング対策、Referrer-Policy、Content-Security-Policy、HTTP から HTTPS へのリダイレクト、およびサーバー、PHP、WordPress のバージョンが公開されていないかをチェックします。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:97
 msgid "HTTP is not redirected to HTTPS"
@@ -1193,11 +1193,11 @@ msgstr "HSTS の max-age が短い"
 
 #: src/Checks/External/SecurityHeadersCheck.php:159
 msgid "The HSTS max-age is less than 180 days."
-msgstr "HSTS の max-age が 180 日未満です。"
+msgstr "HSTS の max-age が180日未満です。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:159
 msgid "Use max-age=31536000 (one year) once the setting is confirmed to work."
-msgstr "設定が問題なく動作することを確認したら、max-age=31536000 (1 年) を使用してください。"
+msgstr "設定が問題なく動作することを確認したら、max-age=31536000 (1年) を使用してください。"
 
 #: src/Checks/External/SecurityHeadersCheck.php:163
 msgid "X-Content-Type-Options is not set"
@@ -1259,7 +1259,7 @@ msgstr "Web サーバーのバージョンが公開されている"
 
 #: src/Checks/External/SecurityHeadersCheck.php:179
 msgid "Hide the version (e.g. ServerTokens Prod for Apache, server_tokens off for nginx) or ask your host."
-msgstr "バージョンを非表示にしてください (例：Apache は ServerTokens Prod、nginx は server_tokens off)。またはホスティング会社に相談してください。"
+msgstr "バージョンを非表示にしてください (例: Apache は ServerTokens Prod、nginx は server_tokens off)。またはホスティング会社に相談してください。"
 
 #. translators: %s: header value.
 #: src/Checks/External/SecurityHeadersCheck.php:184
@@ -1307,7 +1307,7 @@ msgstr "ログイン情報、Cookie、フォームのデータが暗号化され
 
 #: src/Checks/External/TlsCheck.php:110
 msgid "Enable a free certificate (e.g. Let's Encrypt) in your hosting panel and change the WordPress and site addresses to https://."
-msgstr "ホスティングの管理画面で無料の証明書 (例：Let's Encrypt) を有効にし、WordPress アドレスとサイトアドレスを https:// に変更してください。"
+msgstr "ホスティングの管理画面で無料の証明書 (例: Let's Encrypt) を有効にし、WordPress アドレスとサイトアドレスを https:// に変更してください。"
 
 #: src/Checks/External/TlsCheck.php:123
 msgid "The certificate could not be checked on this server"
@@ -1329,7 +1329,7 @@ msgstr "HTTPS で接続できない"
 #: src/Checks/External/TlsCheck.php:140
 #, php-format
 msgid "The TLS connection failed: %s"
-msgstr "TLS 接続に失敗しました：%s"
+msgstr "TLS 接続に失敗しました: %s"
 
 #: src/Checks/External/TlsCheck.php:141
 msgid "If visitors can open the site over HTTPS, the server may block connections to itself. Otherwise check the certificate in your hosting panel."
@@ -1359,13 +1359,13 @@ msgstr "ブラウザーが訪問者にセキュリティ警告を表示します
 #, php-format
 msgid "The SSL certificate expires in %d day"
 msgid_plural "The SSL certificate expires in %d days"
-msgstr[0] "SSL 証明書の有効期限まであと %d 日"
+msgstr[0] "SSL 証明書の有効期限まであと%d日"
 
 #. translators: %s: names in the certificate.
 #: src/Checks/External/TlsCheck.php:191
 #, php-format
 msgid "The certificate is issued for: %s"
-msgstr "証明書の発行対象：%s"
+msgstr "証明書の発行対象: %s"
 
 #: src/Checks/External/TlsCheck.php:192
 msgid "The certificate does not match the host name"
@@ -1387,7 +1387,7 @@ msgstr "証明書が信頼されていない"
 #: src/Checks/External/TlsCheck.php:200
 #, php-format
 msgid "Certificate verification failed: %s"
-msgstr "証明書の検証に失敗しました：%s"
+msgstr "証明書の検証に失敗しました: %s"
 
 #: src/Checks/External/TlsCheck.php:201
 msgid "Use a certificate from a public certificate authority and make sure the intermediate certificates are installed."
@@ -1477,7 +1477,7 @@ msgstr "ファイルのパーミッション"
 
 #: src/Checks/Files/PermissionCheck.php:48
 msgid "Finds files and directories that every user on the server can write to (e.g. 777, 666)."
-msgstr "サーバー上のすべてのユーザーが書き込めるファイルやディレクトリ (例：777、666) を検出します。"
+msgstr "サーバー上のすべてのユーザーが書き込めるファイルやディレクトリ (例: 777、666) を検出します。"
 
 #: src/Checks/Files/PermissionCheck.php:82
 #: src/Checks/Files/PermissionCheck.php:130
@@ -1524,7 +1524,7 @@ msgstr "二重拡張子のファイル"
 
 #: src/Checks/Files/SuspiciousFileCheck.php:92
 msgid "The file name has two extensions, a trick used to upload executable files disguised as images or documents."
-msgstr "ファイル名に拡張子が 2 つあります。画像や文書に見せかけて実行可能ファイルをアップロードする手口です。"
+msgstr "ファイル名に拡張子が2つあります。画像や文書に見せかけて実行可能ファイルをアップロードする手口です。"
 
 #: src/Checks/Files/SuspiciousFileCheck.php:97
 msgid "Hidden PHP file"
@@ -1624,7 +1624,7 @@ msgstr "%1$s %2$s のサポート終了が間近"
 #: src/Checks/Php/DatabaseVersionCheck.php:129
 #, php-format
 msgid "Security support ends on %1$s (in %2$d days)."
-msgstr "セキュリティサポートは %1$s に終了します (残り %2$d 日)。"
+msgstr "セキュリティサポートは %1$s に終了します (残り%2$d日)。"
 
 #: src/Checks/Php/DatabaseVersionCheck.php:130
 msgid "Plan a database upgrade with your hosting provider."
@@ -1750,7 +1750,7 @@ msgstr "PHP %s のサポート終了が近づいています"
 #: src/Checks/Php/PhpVersionCheck.php:111
 #, php-format
 msgid "Security support for PHP %1$s ends on %2$s (in %3$d days)."
-msgstr "PHP %1$s のセキュリティサポートは %2$s に終了します (残り %3$d 日)。"
+msgstr "PHP %1$s のセキュリティサポートは %2$s に終了します (残り%3$d日)。"
 
 #: src/Checks/Php/PhpVersionCheck.php:112
 msgid "Plan an upgrade to a newer PHP version."
@@ -1785,7 +1785,7 @@ msgstr "ホスティング会社に PHP の更新を依頼するか、コント�
 #, php-format
 msgid "%1$d known vulnerability in PHP %2$s"
 msgid_plural "%1$d known vulnerabilities in PHP %2$s"
-msgstr[0] "PHP %2$s の既知の脆弱性 %1$d 件"
+msgstr[0] "PHP %2$s の既知の脆弱性%1$d件"
 
 #. translators: 1: CVE ID, 2: CVSS score.
 #: src/Checks/Php/PhpVersionCheck.php:170
@@ -1884,14 +1884,14 @@ msgstr "サポート終了 (セキュリティ更新なし)"
 #: src/Notifications/EmailChannel.php:233
 #, php-format
 msgid "update available: %s"
-msgstr "更新あり：%s"
+msgstr "更新あり: %s"
 
 #. translators: %d: number of CVEs.
 #: src/Notifications/EmailChannel.php:237
 #, php-format
 msgid "%d known vulnerability"
 msgid_plural "%d known vulnerabilities"
-msgstr[0] "既知の脆弱性 %d 件"
+msgstr[0] "既知の脆弱性%d件"
 
 #: src/Notifications/EmailChannel.php:296
 msgid "Send email notifications"
@@ -1903,7 +1903,7 @@ msgstr "宛先"
 
 #: src/Notifications/EmailChannel.php:303
 msgid "One address per line."
-msgstr "1 行に 1 つのアドレスを入力してください。"
+msgstr "1行に1つのアドレスを入力してください。"
 
 #: src/Notifications/EmailChannel.php:307
 msgid "Format"
@@ -2309,7 +2309,7 @@ msgstr "ディレクトリを PHP から読み取れません。"
 
 #: src/Scan/PathValidator.php:141
 msgid "This is the WordPress folder or one of its parent folders, so WordPress itself would be scanned. Register the folder of the other program instead (e.g. …/public_html/lp)."
-msgstr "WordPress のフォルダー、またはその親フォルダーです。このまま登録すると WordPress 本体がスキャン対象になってしまいます。ほかのプログラムのフォルダー (例：…/public_html/lp) を登録してください。"
+msgstr "WordPress のフォルダー、またはその親フォルダーです。このまま登録すると WordPress 本体がスキャン対象になってしまいます。ほかのプログラムのフォルダー (例: …/public_html/lp) を登録してください。"
 
 #: src/Scan/PathValidator.php:147
 msgid "This folder is part of WordPress (wp-admin, wp-includes or wp-content such as uploads), which cannot be registered here. Select themes and custom plugins above; uploads are checked automatically."
@@ -2323,7 +2323,7 @@ msgstr "ファイル数の上限に到達"
 #: src/Scan/Scanner.php:392
 #, php-format
 msgid "Scanning stopped after %d files. Files after that were not checked."
-msgstr "%d 件のファイルでスキャンを停止しました。それ以降のファイルはチェックされていません。"
+msgstr "%d件のファイルでスキャンを停止しました。それ以降のファイルはチェックされていません。"
 
 #: src/Scan/Scanner.php:393
 msgid "Add exclude patterns for generated or vendor directories, or raise the file limit in the settings."
@@ -2337,7 +2337,7 @@ msgstr "完了できなかったチェック"
 #: src/Scan/Scanner.php:591
 #, php-format
 msgid "The check %1$s stopped with an error: %2$s"
-msgstr "チェック %1$s がエラーで停止しました：%2$s"
+msgstr "チェック %1$s がエラーで停止しました: %2$s"
 
 #: src/Scan/Scanner.php:592
 msgid "Run the scan again. If the error persists, disable the check and report the problem."
@@ -2369,7 +2369,7 @@ msgstr "前回のスキャンからの変化"
 #: templates/email/summary-text.php:24
 #, php-format
 msgid "%1$d new, %2$d resolved"
-msgstr "新規 %1$d 件、解決済み %2$d 件"
+msgstr "新規%1$d件、解決済み%2$d件"
 
 #: templates/email/summary-html.php:59
 msgid "Open the dashboard"
@@ -2401,7 +2401,7 @@ msgstr "ベースラインとは、スキャン対象のすべてのファイル
 
 #: src/Admin/BaselinePanel.php:85
 msgid "When you changed files yourself (theme update, deployment, edits):"
-msgstr "自分でファイルを変更したとき (テーマの更新、デプロイ、編集など)："
+msgstr "自分でファイルを変更したとき (テーマの更新、デプロイ、編集など):"
 
 #: src/Admin/BaselinePanel.php:87
 msgid "Run a scan so that the latest files are recorded."
@@ -2437,13 +2437,13 @@ msgstr "これらの変更を承認"
 
 #: src/Admin/BaselinePanel.php:197
 msgid "What is the baseline?"
-msgstr "ベースラインとは？"
+msgstr "ベースラインとは ?"
 
 #. translators: %s: check name.
 #: src/Admin/FindingsListTable.php:217
 #, php-format
 msgid "Check: %s"
-msgstr "チェック：%s"
+msgstr "チェック: %s"
 
 #. translators: %s: check name.
 #: src/Admin/FindingsListTable.php:217
@@ -2487,7 +2487,7 @@ msgstr "一般タブを開く"
 #, php-format
 msgid "%s file differs from the approved baseline."
 msgid_plural "%s files differ from the approved baseline."
-msgstr[0] "承認済みのベースラインと異なるファイルが %s 件あります。"
+msgstr[0] "承認済みのベースラインと異なるファイルが%s件あります。"
 
 #: src/Scan/PathValidator.php:143
 msgid "This is a plugin folder. Plugins are not registered here: select custom plugins under \"Plugins to scan\" above."
@@ -2531,15 +2531,15 @@ msgstr "plugins フォルダー直下に置かれた単一ファイルのプラ�
 #, php-format
 msgid "%d plugin from WordPress.org (not scanned)"
 msgid_plural "%d plugins from WordPress.org (not scanned)"
-msgstr[0] "WordPress.org のプラグイン %d 件 (スキャン対象外)"
+msgstr[0] "WordPress.org のプラグイン%d件 (スキャン対象外)"
 
 #: src/Admin/Admin.php:199
 msgid "Use external vulnerability databases?"
-msgstr "外部の脆弱性データベースを利用しますか？"
+msgstr "外部の脆弱性データベースを利用しますか ?"
 
 #: src/Admin/Admin.php:200
 msgid "Keep It Peace can look up support periods and known vulnerabilities online. It then sends your PHP version, your database type and version, and the names and versions of Composer/npm packages found in scanned folders to endoflife.date, php.net, NVD (NIST) and OSV.dev. Your site URL, file contents and personal data are never sent."
-msgstr "Keep It Peace は、サポート期間と既知の脆弱性をオンラインで調べることができます。その場合、PHP のバージョン、データベースの種類とバージョン、スキャン対象のフォルダにある Composer / npm パッケージの名前とバージョンを、endoflife.date・php.net・NVD (NIST)・OSV.dev に送信します。サイトの URL、ファイルの内容、個人情報は送信しません。"
+msgstr "Keep It Peace は、サポート期間と既知の脆弱性をオンラインで調べることができます。その場合、PHP のバージョン、データベースの種類とバージョン、スキャン対象のフォルダにある Composer / npm パッケージの名前とバージョンを、endoflife.date、php.net、NVD (NIST)、OSV.dev に送信します。サイトの URL、ファイルの内容、個人情報は送信しません。"
 
 #: src/Admin/Admin.php:201
 msgid "Until you agree, nothing is sent and support periods are checked with data bundled with the plugin. You can change this at any time in Settings → External services."
@@ -2590,7 +2590,7 @@ msgstr "テーブルが作成されるまで、スキャンは実行されませ
 #: src/Admin/Admin.php:137
 #, php-format
 msgid "Missing tables: %s"
-msgstr "作成されていないテーブル：%s"
+msgstr "作成されていないテーブル: %s"
 
 #: src/Checks/Environment/UploadsPhpCheck.php:142
 msgid "Uploads check stopped at the file limit"
@@ -2600,7 +2600,7 @@ msgstr "アップロードフォルダのチェックがファイル数の上限
 #: src/Checks/Environment/UploadsPhpCheck.php:144
 #, php-format
 msgid "Only the first %d files in the uploads directory were checked."
-msgstr "アップロードフォルダのうち、最初の %d 件のファイルだけをチェックしました。"
+msgstr "アップロードフォルダのうち、最初の%d件のファイルだけをチェックしました。"
 
 #: src/Checks/Environment/UploadsPhpCheck.php:145
 msgid "Raise the file limit in Settings → Checks, or remove old files from the uploads directory."
@@ -2623,13 +2623,13 @@ msgstr "ベースラインを承認しませんでした。"
 #: src/Admin/Admin.php:418
 #, php-format
 msgid "Not approved: %s"
-msgstr "承認しなかった対象：%s"
+msgstr "承認しなかった対象: %s"
 
 #. translators: 1: target name, 2: reason.
 #: src/Admin/BaselinePanel.php:190
 #, php-format
 msgid "%1$s cannot be approved yet: %2$s"
-msgstr "%1$s はまだ承認できません：%2$s"
+msgstr "%1$s はまだ承認できません: %2$s"
 
 #: src/Scan/ScanCoverage.php:141
 msgid "A scan is running. Wait until it has finished, then approve."
