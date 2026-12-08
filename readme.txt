@@ -4,7 +4,7 @@ Tags: security, scanner, malware, monitoring, vulnerability
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,9 @@ Keep It Peace is complete on its own. A separate Pro add-on (multi-site dashboar
 4. Settings: scan targets including directories outside WordPress.
 
 == Changelog ==
+
+= 1.0.2 =
+Japanese translation content updated.
 
 = 1.0.1 =
 Japanese translation content updated.
