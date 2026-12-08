@@ -2452,7 +2452,7 @@ msgstr "解除"
 
 #: src/Admin/SettingsPage.php:225
 msgid "+ Add another directory"
-msgstr "＋ ディレクトリを追加"
+msgstr "+ ディレクトリを追加"
 
 #: src/Admin/SettingsPage.php:226
 msgid "You can add several directories at once. Empty rows are ignored when saving."
