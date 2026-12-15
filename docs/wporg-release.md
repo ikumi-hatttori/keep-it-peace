@@ -56,6 +56,18 @@ bin/deploy-wporg.sh --commit   # コミット（ユーザー名と SVN パスワ
 - `tags/<version>` を自動作成。既存タグがあれば中止（バージョンを上げる）。
 - 反映まで数分〜15分程度。
 
+### readme.txt だけの更新（Tested up to など）
+
+バージョンを上げずに readme.txt だけ直すとき（WP の新バージョン対応で `Tested up to` を上げるなど）は `--readme` を付ける。プラグインページの表示は Stable tag が指すタグの readme から読まれるため、trunk だけでなく `tags/<version>` の readme.txt も差し替える必要がある。
+
+```bash
+bin/deploy-wporg.sh --readme            # ドライラン：trunk と tags/<ver> の readme.txt を差し替え、差分を表示
+bin/deploy-wporg.sh --readme --commit   # コミット
+```
+
+- `tags/<version>` がまだ無ければ中止（先に通常のリリースを行う）。
+- タグの readme にヘッダ（Tested up to / Requires at least / Requires PHP）以外の変更があると警告を出す。未リリースの Changelog などが含まれている場合は `--readme` を使わず、バージョンを上げて通常のリリースにする。
+
 ### ディレクトリ用アセット（`.wordpress-org/` に置く → SVN の assets/ へ）
 
 | ファイル | サイズ |
@@ -68,7 +80,7 @@ bin/deploy-wporg.sh --commit   # コミット（ユーザー名と SVN パスワ
 
 1. 変更 → テスト（`composer test` / `composer lint`）
 2. `keep-it-peace.php`（Version と `KEEPITPEACE_VERSION`）と readme.txt（Stable tag、Changelog、Upgrade Notice）を更新
-3. WP の新バージョンが出たら動作確認して `Tested up to` を更新（readme だけの変更なら trunk の readme.txt 更新のみで可）
+3. WP の新バージョンが出たら動作確認して `Tested up to` を更新（readme だけの変更なら、コミット後に `bin/deploy-wporg.sh --readme` → `--readme --commit` で trunk と現行タグの readme.txt を更新。バージョンを上げる必要はない）
 4. コミット → `bin/deploy-wporg.sh` → `--commit`
 
 ## 5. 公開後

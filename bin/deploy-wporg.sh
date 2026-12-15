@@ -3,6 +3,10 @@
 #
 #   bin/deploy-wporg.sh              # dry run: prepares the SVN working copy and shows `svn status`
 #   bin/deploy-wporg.sh --commit     # also commits trunk, tags/<version> and assets
+#   bin/deploy-wporg.sh --readme     # dry run: only copies readme.txt into trunk and the existing tags/<version>
+#   bin/deploy-wporg.sh --readme --commit
+#                                    # use --readme for readme-only changes such as "Tested up to"; the plugin
+#                                    # page reads the readme of the stable tag, so the tag is updated too
 #
 # Requirements: subversion (brew install subversion), rsync.
 # SVN credentials: WordPress.org username + SVN password (Profile → Account & Security).
@@ -20,7 +24,22 @@ SLUG="keep-it-peace"
 SVN_URL="https://plugins.svn.wordpress.org/$SLUG"
 SVN_DIR="${SVN_DIR:-$HOME/.cache/$SLUG-svn}"
 COMMIT=0
-[ "${1:-}" = "--commit" ] && COMMIT=1
+README_ONLY=0
+for arg in "$@"; do
+	case "$arg" in
+		--commit) COMMIT=1 ;;
+		--readme) README_ONLY=1 ;;
+		*) echo "Unknown option: $arg (use --commit and/or --readme)" >&2; exit 1 ;;
+	esac
+done
+
+svn_commit() {
+	if [ -n "${SVN_USERNAME:-}" ]; then
+		svn commit --username "$SVN_USERNAME" -m "$1"
+	else
+		svn commit -m "$1"
+	fi
+}
 
 VERSION="$(sed -n "s/^ \* Version: *//p" "$ROOT/$SLUG.php" | head -n 1 | tr -d '[:space:]')"
 STABLE="$(sed -n "s/^Stable tag: *//p" "$ROOT/readme.txt" | tr -d '[:space:]')"
@@ -47,6 +66,39 @@ else
 	svn update -q --set-depth infinity "$SVN_DIR/trunk" "$SVN_DIR/assets"
 fi
 svn update -q --set-depth immediates "$SVN_DIR/tags"
+
+if [ "$README_ONLY" -eq 1 ]; then
+	if [ ! -d "$SVN_DIR/tags/$VERSION" ]; then
+		echo "tags/$VERSION does not exist on WordPress.org yet. Release it first (run without --readme)." >&2
+		exit 1
+	fi
+	svn update -q --set-depth infinity "$SVN_DIR/tags/$VERSION"
+	cp "$ROOT/readme.txt" "$SVN_DIR/trunk/readme.txt"
+	cp "$ROOT/readme.txt" "$SVN_DIR/tags/$VERSION/readme.txt"
+	cd "$SVN_DIR"
+	if [ -z "$(svn status trunk/readme.txt "tags/$VERSION/readme.txt")" ]; then
+		echo "readme.txt is already up to date on WordPress.org."
+		exit 0
+	fi
+	svn diff "tags/$VERSION/readme.txt"
+	# The tag is the released $VERSION: anything beyond the header fields belongs in a new version.
+	OTHER="$(svn diff "tags/$VERSION/readme.txt" | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' \
+		| grep -vE '^[-+](Tested up to|Requires at least|Requires PHP):' || true)"
+	if [ -n "$OTHER" ]; then
+		echo "" >&2
+		echo "Warning: the readme of tags/$VERSION changes beyond the header fields (shown above)." >&2
+		echo "If these lines describe unreleased changes, bump the version instead of using --readme." >&2
+	fi
+	svn status trunk/readme.txt "tags/$VERSION/readme.txt"
+	if [ "$COMMIT" -eq 1 ]; then
+		svn_commit "Update readme.txt for $VERSION"
+		echo "Updated readme.txt of trunk and tags/$VERSION: https://wordpress.org/plugins/$SLUG/"
+	else
+		echo "Dry run. Review the diff above, then run: bin/deploy-wporg.sh --readme --commit"
+	fi
+	exit 0
+fi
+
 if [ -d "$SVN_DIR/tags/$VERSION" ]; then
 	echo "tags/$VERSION already exists on WordPress.org. Bump the version." >&2
 	exit 1
@@ -77,11 +129,7 @@ done
 
 svn status
 if [ "$COMMIT" -eq 1 ]; then
-	if [ -n "${SVN_USERNAME:-}" ]; then
-		svn commit --username "$SVN_USERNAME" -m "Release $VERSION"
-	else
-		svn commit -m "Release $VERSION"
-	fi
+	svn_commit "Release $VERSION"
 	echo "Released $VERSION: https://wordpress.org/plugins/$SLUG/"
 else
 	echo "Dry run. Review the changes above, then run: bin/deploy-wporg.sh --commit"
