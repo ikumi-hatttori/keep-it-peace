@@ -90,7 +90,9 @@ class Admin {
 		$settings  = new SettingsPage( $this->plugin );
 
 		$this->hooks[] = add_menu_page( 'Keep It Peace', 'Keep It Peace', $cap, self::SLUG, $this->screen( $dashboard ), 'dashicons-shield', 80 );
-		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Dashboard', 'keep-it-peace' ), __( 'Dashboard', 'keep-it-peace' ), $cap, self::SLUG, $this->screen( $dashboard ) );
+		// Same slug as the top-level page, so WordPress gives both the same hook. No callback here: the
+		// top-level page already renders the dashboard, and a second closure would render it twice.
+		$this->hooks[] = add_submenu_page( self::SLUG, __( 'Dashboard', 'keep-it-peace' ), __( 'Dashboard', 'keep-it-peace' ), $cap, self::SLUG );
 		$hook          = add_submenu_page( self::SLUG, __( 'Findings', 'keep-it-peace' ), __( 'Findings', 'keep-it-peace' ), $cap, self::FINDINGS_SLUG, $this->screen( $findings ) );
 		$this->hooks[] = $hook;
 		add_action(

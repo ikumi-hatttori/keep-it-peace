@@ -4,7 +4,7 @@ Tags: security, scanner, malware, monitoring, vulnerability
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,9 @@ Keep It Peace is complete on its own. A separate Pro add-on (multi-site dashboar
 
 == Changelog ==
 
+= 1.0.3 =
+* Fix: the Keep It Peace dashboard was rendered twice on the same screen.
+
 = 1.0.2 =
 Japanese translation content updated.
 
@@ -104,6 +107,9 @@ Japanese translation content updated.
 * Third-party vulnerability databases are opt-in: nothing is sent until an administrator agrees.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Fixes the dashboard being shown twice.
 
 = 1.0.0 =
 First public release.
